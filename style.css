@@ -288,6 +288,10 @@ body,body *{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSys
 #workGrid .portfolio-image-work[data-title="Deküki’nin Rüyası"] .cover-kicker,#workGrid .portfolio-image-work[data-title="Deküki’nin Rüyası"] .cover-bottom{color:#23364c}
 #workGrid .portfolio-image-work[data-title="Deküki’nin Rüyası"] .cover-play{border-color:#23364c80;color:#23364c}
 #workGrid .portfolio-image-work[data-title="Deküki’nin Rüyası"] .photoshop-poster{box-shadow:0 12px 35px #24324a32}
+
+#intro-screen .intro-background-video{position:absolute;inset:-84px;width:calc(100% + 168px);height:calc(100% + 168px);object-fit:cover;filter:blur(28px);pointer-events:none;z-index:0}
+#intro-screen .intro-background-overlay{position:absolute;inset:0;background:rgba(255,255,255,.32);pointer-events:none;z-index:1}
+#intro-screen .intro-content{z-index:2}
 #workGrid .portfolio-image-work[data-title="Neşe & Keder Üzerine"] .cover-photoshop{background:linear-gradient(90deg,#e9c38a 0%,#e9c38a 49.5%,#17242c 50.5%,#17242c 100%);color:#f8f1dc}
 #workGrid .portfolio-image-work[data-title="Neşe & Keder Üzerine"] .cover-kicker{color:#23364c}
 #workGrid .portfolio-image-work[data-title="Neşe & Keder Üzerine"] .cover-play{border-color:#ffffff80;color:#fff}
@@ -353,7 +357,8 @@ body,body *{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSys
 .cover-tugce-kum .cover-kicker,.cover-tugce-kum .cover-bottom{color:#26303a}
 .cover-tugce-kum .cover-play{border-color:#26303a90;color:#26303a;background:#ffffff40}
 
-/* Brand covers for the additional After Effects projects. */
-.cover-brand-name{position:relative;z-index:2;display:block;text-align:center;font-size:clamp(34px,6vw,76px);font-weight:800;line-height:.82;letter-spacing:-.08em}
-.cover-hangi-kredi{background:radial-gradient(circle at 50% 42%,#fff5dc 0%,#ffe4a8 52%,#f3a448 100%);color:#163d76;--timeline-color:#15366aaa;--timeline-grid:#14346322;--timeline-key:#ff7f22;--timeline-halo:#ff7f2236}
-.cover-sigortam-net{background:linear-gradient(135deg,#102847 0%,#167a89 58%,#7ed9c1 100%);color:#fff;--timeline-color:#ffffffb0;--timeline-grid:#ffffff24;--timeline-key:#b9ffdd;--timeline-halo:#b9ffdd44}
+/* Official logos on the additional After Effects project covers. */
+.brand-logo-hangi-kredi{width:min(72%,360px);max-height:55%}
+.brand-logo-sigortam-net{width:min(72%,390px);max-height:48%}
+.cover-hangi-kredi{background:linear-gradient(135deg,#f6f5ff 0%,#fff 58%,#fff1e5 100%);color:#4a49bb;--timeline-color:#15366aaa;--timeline-grid:#14346322;--timeline-key:#f26722;--timeline-halo:#f2672236}
+.cover-sigortam-net{background:linear-gradient(135deg,#fff 0%,#f3f8fc 58%,#dceef8 100%);color:#216eaa;--timeline-color:#15366aaa;--timeline-grid:#14346322;--timeline-key:#ff7300;--timeline-halo:#ff730036}

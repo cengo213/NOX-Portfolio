@@ -39,7 +39,9 @@ const workGrid=document.getElementById("workGrid");if(workGrid){const appTabs=[.
     statusEl.hidden=true;
 
     try{
-      const body=new URLSearchParams(new FormData(form)).toString();
+      const bodyParams=new URLSearchParams(new FormData(form));
+      bodyParams.set("form-name","iletisim-v2");
+      const body=bodyParams.toString();
       const res=await fetch("/",{
         method:"POST",
         headers:{

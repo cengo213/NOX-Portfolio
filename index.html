@@ -624,8 +624,8 @@
 
         <!-- Sağ Form Sütunu -->
         <div class="lg:col-span-7">
-          <form id="contactForm" name="iletisim" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5" novalidate>
-            <input type="hidden" name="form-name" value="iletisim" />
+          <form id="contactForm" name="iletisim-v2" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5" novalidate>
+            <input type="hidden" name="form-name" value="iletisim-v2" />
             <input type="text" name="bot-field" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1724,7 +1724,9 @@
         statusBox.classList.add('hidden');
 
         try {
-          const body = new URLSearchParams(new FormData(form)).toString();
+          const bodyParams = new URLSearchParams(new FormData(form));
+          bodyParams.set('form-name', 'iletisim-v2');
+          const body = bodyParams.toString();
           const response = await fetch('/', {
             method: 'POST',
             headers: {

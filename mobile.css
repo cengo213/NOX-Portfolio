@@ -115,19 +115,21 @@ body.mobile-edition{width:min(100%,480px);min-height:100vh;margin:0 auto;backgro
 .mobile-edition .profile-project-arrow{right:8px;bottom:8px;font-size:14px}
 .mobile-edition .profile-work .placeholder-mark{right:8px;top:40px;font-size:30px}
 @media(max-width:360px){.mobile-edition .wrap{width:calc(100% - 26px)}.mobile-edition .team{gap:8px}.mobile-edition .person{min-height:154px;padding:12px}.mobile-edition .work-grid{gap:16px 8px}.mobile-edition .work-meta strong{font-size:11px}.mobile-edition .contact-details{gap:7px}}
-/* Swipeable mobile strips with a visible scrollbar and a peek at the next card. */
-.mobile-edition .team{display:flex;width:calc(100% + 18px);gap:12px;padding:2px 18px 14px 1px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#9bcdfa #252b28}
-.mobile-edition .team::-webkit-scrollbar,.mobile-edition .work-grid::-webkit-scrollbar,.mobile-edition .tool-filters::-webkit-scrollbar{display:block;height:4px}
-.mobile-edition .team::-webkit-scrollbar-track,.mobile-edition .work-grid::-webkit-scrollbar-track,.mobile-edition .tool-filters::-webkit-scrollbar-track{background:#252b28;border-radius:99px}
-.mobile-edition .team::-webkit-scrollbar-thumb,.mobile-edition .work-grid::-webkit-scrollbar-thumb,.mobile-edition .tool-filters::-webkit-scrollbar-thumb{background:#9bcdfa;border-radius:99px}
+/* Swipeable mobile strips with a hidden scrollbar and a peek at the next card. */
+.mobile-edition .team{display:flex;width:calc(100% + 18px);gap:12px;padding:2px 18px 14px 1px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
+.mobile-edition .team::-webkit-scrollbar,.mobile-edition .work-grid::-webkit-scrollbar,.mobile-edition .profile-work-grid::-webkit-scrollbar,.mobile-edition .tool-filters::-webkit-scrollbar{display:none}
+.mobile-edition .team::-webkit-scrollbar-track,.mobile-edition .work-grid::-webkit-scrollbar-track,.mobile-edition .profile-work-grid::-webkit-scrollbar-track,.mobile-edition .tool-filters::-webkit-scrollbar-track{display:none}
+.mobile-edition .team::-webkit-scrollbar-thumb,.mobile-edition .work-grid::-webkit-scrollbar-thumb,.mobile-edition .profile-work-grid::-webkit-scrollbar-thumb,.mobile-edition .tool-filters::-webkit-scrollbar-thumb{display:none}
 .mobile-edition .team>.person{flex:0 0 82%;width:auto;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-.mobile-edition .work-grid{display:flex;width:calc(100% + 18px);gap:12px;padding:2px 18px 14px 1px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#9bcdfa #252b28}
-.mobile-edition .work-grid>.work{flex:0 0 82%;width:auto;max-width:none;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-.mobile-edition .tool-filters{width:100%;max-width:100%;margin:0 0 19px;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#9bcdfa #252b28}
+.mobile-edition .work-grid{display:flex;width:calc(100% + 18px);gap:1rem;padding:2px 18px 1rem 1px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
+.mobile-edition .work-grid>.work{flex:0 0 85%;width:auto;max-width:none;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.mobile-edition .profile-work-grid{display:flex;width:100%;gap:1rem;padding:2px 0 1rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
+.mobile-edition .profile-work-grid>.profile-work{flex:0 0 85%;width:auto;max-width:none;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.mobile-edition .tool-filters{width:100%;max-width:100%;margin:0 0 19px;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
 .mobile-edition .tool-filter{flex:0 0 auto;scroll-snap-align:start}
-.mobile-edition .team,.mobile-edition .work-grid,.mobile-edition .tool-filters{cursor:grab}
-.mobile-edition .team:active,.mobile-edition .work-grid:active,.mobile-edition .tool-filters:active{cursor:grabbing}
-@media(max-width:360px){.mobile-edition .team>.person,.mobile-edition .work-grid>.work{flex-basis:86%}}
+.mobile-edition .team,.mobile-edition .work-grid,.mobile-edition .profile-work-grid,.mobile-edition .tool-filters{cursor:grab}
+.mobile-edition .team:active,.mobile-edition .work-grid:active,.mobile-edition .profile-work-grid:active,.mobile-edition .tool-filters:active{cursor:grabbing}
+@media(max-width:360px){.mobile-edition .team>.person{flex-basis:86%}.mobile-edition .work-grid>.work,.mobile-edition .profile-work-grid>.profile-work{flex-basis:85%}}
 /* Keep mobile-version dialogs aligned with the narrow mobile canvas, even in desktop preview. */
 .mobile-edition #profileDialog,.mobile-edition #workDetailDialog,.mobile-edition #videoDialog{position:fixed;inset-block:0;left:0;right:0;margin:auto;width:min(100vw,480px);max-width:480px;height:100dvh;max-height:100dvh;border-radius:0;padding:0}
 .mobile-edition .profile-inner,.mobile-edition .work-detail-inner,.mobile-edition .video-dialog-inner{width:100%;min-width:0;overflow:hidden}

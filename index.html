@@ -335,6 +335,30 @@
       .photo-card { flex: 0 0 228px; }
       .photo-card-cover { height: 185px; }
     }
+    @media (max-width: 768px) {
+      #projectsGrid,
+      #photoGrid,
+      #photoGrid.photo-grid.is-expanded {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 1rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      #projectsGrid::-webkit-scrollbar,
+      #photoGrid::-webkit-scrollbar {
+        display: none;
+      }
+      #projectsGrid > article,
+      #photoGrid > .photo-card {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-900" oncontextmenu="return handleContextMenu(event);" ondragstart="return false;">

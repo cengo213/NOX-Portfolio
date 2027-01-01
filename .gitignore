@@ -1,0 +1,11 @@
+# Yerel yedekler (canli yayina yuklenmemeli)
+videos_backup/
+images_backup/
+
+# Sistem ve editor gecici dosyalari
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*

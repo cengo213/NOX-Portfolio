@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOX Design — Resmi Portfolyo | After Effects &amp; Motion Graphics</title>
   <meta name="description" content="NOX Design (noxdesign.online) resmi portfolyo sitesi. Cengizhan Yeşilyurt yönetiminde 2D/3D hareketli grafik, konsept reklam filmleri, kinetik tipografi ve VFX çalışmaları." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://mail.google.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -96,7 +100,7 @@
       }
     }
 
-    /* Dev Netlify tarzı dokulu (grain) gradyan NOX DESIGN yazısı */
+    /* Dev Netlify tarzı dokulu (grain) gradyan NOX DESIGN yazısı (GPU dostu) */
     .nox-giant-wordmark-wrap {
       width: 100%;
       overflow: hidden;
@@ -104,6 +108,7 @@
       background: #fafaf9;
       user-select: none;
       pointer-events: none;
+      contain: layout paint;
     }
     .nox-giant-wordmark-svg {
       display: block;
@@ -335,7 +340,7 @@
 <body class="bg-white text-slate-900" oncontextmenu="return handleContextMenu(event);" ondragstart="return false;">
 
   <!-- 1. YAPIŞKAN ÜST MENÜ -->
-  <header class="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-200">
+  <header class="sticky top-0 z-50 bg-white/95 border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#ust" class="flex items-center gap-2.5 shrink-0" aria-label="NOX Design Ana Sayfa">
         <span class="w-8 h-8 rounded-lg bg-slate-900 text-white grid place-items-center shadow-sm">
@@ -645,7 +650,7 @@
                 <label for="contactEmail" class="block text-xs font-bold text-slate-700 mb-1.5">
                   E-posta Adresiniz <span class="text-rose-500">*</span>
                 </label>
-                <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="ornek@mail.com" class="nox-field" />
+                <input id="contactEmail" name="email" type="email" maxlength="120" required autocomplete="email" placeholder="ornek@mail.com" class="nox-field" />
               </div>
             </div>
 
@@ -653,14 +658,14 @@
               <label for="contactName" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Ad Soyad / Marka <span class="text-slate-400 font-medium">(isteğe bağlı)</span>
               </label>
-              <input id="contactName" name="ad_soyad" type="text" autocomplete="name" placeholder="Örn: Ahmet Yılmaz veya Marka Adı" class="nox-field" />
+              <input id="contactName" name="ad_soyad" type="text" maxlength="100" autocomplete="name" placeholder="Örn: Ahmet Yılmaz veya Marka Adı" class="nox-field" />
             </div>
 
             <div>
               <label for="contactMessage" class="block text-xs font-bold text-slate-700 mb-1.5">
                 İstediğiniz Çalışma Hakkında Bilgiler <span class="text-rose-500">*</span>
               </label>
-              <textarea id="contactMessage" name="proje_detaylari" rows="5" required placeholder="Projenin amacı, yaklaşık süre veya ölçü, hedef teslim tarihi ve varsa referanslarınızdan kısaca bahsedin..." class="nox-field resize-y min-h-[130px]"></textarea>
+              <textarea id="contactMessage" name="proje_detaylari" rows="5" maxlength="2000" required placeholder="Projenin amacı, yaklaşık süre veya ölçü, hedef teslim tarihi ve varsa referanslarınızdan kısaca bahsedin..." class="nox-field resize-y min-h-[130px]"></textarea>
             </div>
 
             <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -732,7 +737,7 @@
       </div>
     </div>
 
-    <!-- Netlify Tarzı Dokulu Dev Gradyan NOX DESIGN Yazısı -->
+    <!-- Netlify Tarzı Dokulu Dev Gradyan NOX DESIGN Yazısı (GPU Dostu Pattern) -->
     <div class="nox-giant-wordmark-wrap" aria-hidden="true">
       <svg class="nox-giant-wordmark-svg" viewBox="0 0 1200 154" preserveAspectRatio="xMidYMax meet" role="img" aria-label="NOX DESIGN">
         <defs>
@@ -744,31 +749,9 @@
             <stop offset="84%" stop-color="#6c6ff0"/>
             <stop offset="100%" stop-color="#9e8fe8"/>
           </linearGradient>
-
-          <!-- İnce organik boya/kağıt dokusu (grain) -->
-          <filter id="noxGrainFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="3" seed="7" result="noise"/>
-            <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
-            <feComponentTransfer in="grayNoise" result="softNoise">
-              <feFuncR type="linear" slope="0.55" intercept="0.25"/>
-              <feFuncG type="linear" slope="0.55" intercept="0.25"/>
-              <feFuncB type="linear" slope="0.55" intercept="0.25"/>
-            </feComponentTransfer>
-            <feBlend in="SourceGraphic" in2="softNoise" mode="overlay" result="textured"/>
-            <feComposite in="textured" in2="SourceAlpha" operator="in"/>
-          </filter>
-
-          <!-- Harflerin içini maskelemek için hafif ikinci büyük benek dokusu -->
-          <filter id="noxMottleFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.065 0.08" numOctaves="4" seed="14" result="mottle"/>
-            <feColorMatrix type="matrix"
-              values="0 0 0 0 1
-                      0 0 0 0 1
-                      0 0 0 0 1
-                      0 0 0 0.28 -0.06"
-              in="mottle" result="mottleAlpha"/>
-            <feComposite in="mottleAlpha" in2="SourceAlpha" operator="in"/>
-          </filter>
+          <pattern id="noxGrainPattern" width="128" height="128" patternUnits="userSpaceOnUse">
+            <image id="noxGrainImage" width="128" height="128" href="" />
+          </pattern>
         </defs>
 
         <text x="600" y="150"
@@ -777,8 +760,7 @@
           font-size="184"
           font-weight="800"
           letter-spacing="-6"
-          fill="url(#noxNetlifyGrad)"
-          filter="url(#noxGrainFilter)">NOX DESIGN</text>
+          fill="url(#noxNetlifyGrad)">NOX DESIGN</text>
 
         <text x="600" y="150"
           text-anchor="middle"
@@ -786,15 +768,14 @@
           font-size="184"
           font-weight="800"
           letter-spacing="-6"
-          fill="#ffffff"
-          filter="url(#noxMottleFilter)"
-          opacity="0.55">NOX DESIGN</text>
+          fill="url(#noxGrainPattern)"
+          opacity="0.42">NOX DESIGN</text>
       </svg>
     </div>
   </footer>
 
   <!-- GÖRSEL ÇALIŞMA BÜYÜK ÖNİZLEME -->
-  <div id="photoModal" class="hidden fixed inset-0 z-[210] bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+  <div id="photoModal" class="hidden fixed inset-0 z-[210] bg-slate-950/88 p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
         <div class="min-w-0">
@@ -810,7 +791,7 @@
   </div>
 
   <!-- KORUMALI VIDEO OYNATICI MODAL -->
-  <div id="videoModal" class="hidden fixed inset-0 z-[200] bg-slate-900/75 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div id="videoModal" class="hidden fixed inset-0 z-[200] bg-slate-950/82 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="modal-panel bg-white border border-slate-200 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
@@ -1011,7 +992,7 @@
           <button type="button" class="photo-card" onclick="gorselCalismasiniAc(${GORSEL_CALISMALAR.indexOf(item)})"
             aria-label="${item.title} görselini aç">
             <span class="photo-card-cover ${isLightroom ? 'lr' : 'ps'}">
-              <img src="${item.image}" alt="${item.title}" loading="lazy" draggable="false" />
+              <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" draggable="false" />
               <span class="photo-card-badge">${badge}</span>
             </span>
             <span class="photo-card-meta">
@@ -1060,12 +1041,14 @@
       image.src = item.image;
       image.alt = item.title;
       document.getElementById('photoModal').classList.remove('hidden');
+      if (window.noxSyncMotionState) window.noxSyncMotionState();
     }
 
     function gorselModaliniKapat() {
       const modal = document.getElementById('photoModal');
       modal.classList.add('hidden');
       document.getElementById('photoModalImage').removeAttribute('src');
+      if (window.noxSyncMotionState) window.noxSyncMotionState();
     }
 
     document.getElementById('closePhotoModal').addEventListener('click', gorselModaliniKapat);
@@ -1111,7 +1094,7 @@
           ? 'bg-slate-900 text-white shadow-md'
           : 'bg-white text-slate-900 shadow-lg';
         const coverCenter = p.logo
-          ? `<img src="${p.logo}" alt="${p.title} logosu" loading="lazy" draggable="false"
+          ? `<img src="${p.logo}" alt="${p.title} logosu" loading="lazy" decoding="async" draggable="false"
                 class="relative z-10 max-h-14 max-w-[68%] object-contain transition-transform duration-300 group-hover:scale-105" />`
           : `<div class="relative z-10 flex items-center gap-2.5 transition-transform duration-300 group-hover:scale-105">
                <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 ${p.brandAccent || 'text-orange-400'} grid place-items-center shadow-inner" aria-hidden="true">
@@ -1207,7 +1190,7 @@
         return `
           <article class="team-card">
             <div class="team-portrait">
-              <img src="${member.photo}" alt="${member.name}" loading="lazy" draggable="false"
+              <img src="${member.photo}" alt="${member.name}" loading="lazy" decoding="async" draggable="false"
                 onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden absolute inset-0 bg-slate-900 text-white grid place-items-center text-2xl font-extrabold tracking-tight">${member.monogram}</div>
               ${badge}
@@ -1489,6 +1472,8 @@
       }
 
       function tick(now) {
+        rafId = 0;
+        if (!shouldRunHero()) return;
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
@@ -1514,13 +1499,45 @@
           fpsTimer = now;
         }
 
-        requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      let rafId = 0;
+      let heroVisible = true;
+      function isAnyModalOpen() {
+        const vm = document.getElementById('videoModal');
+        const pm = document.getElementById('photoModal');
+        return (vm && !vm.classList.contains('hidden')) || (pm && !pm.classList.contains('hidden'));
+      }
+      function shouldRunHero() {
+        return running && heroVisible && !document.hidden && !isAnyModalOpen();
+      }
+      function syncHeroLoop() {
+        if (shouldRunHero()) {
+          if (!rafId) {
+            lastTime = performance.now();
+            fpsTimer = lastTime;
+            frameCount = 0;
+            rafId = requestAnimationFrame(tick);
+          }
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          heroVisible = entries[0] ? entries[0].isIntersecting : true;
+          syncHeroLoop();
+        }, { threshold: 0.02 }).observe(container);
       }
 
       toggleBtn.addEventListener('click', () => {
         running = !running;
         toggleBtn.textContent = running ? 'Durdur' : 'Oynat';
         if (fpsLabel) fpsLabel.textContent = running ? '60 FPS CANLI' : 'DURAKLATILDI';
+        syncHeroLoop();
       });
 
       if (reducedMotion) {
@@ -1528,8 +1545,19 @@
         if (fpsLabel) fpsLabel.textContent = 'DURAKLATILDI';
       }
 
-      requestAnimationFrame(tick);
+      // İlk kareyi mutlaka çiz
+      draw(elapsed, 0);
+      updateTimecode(0);
+      window._noxSyncHeroLoop = syncHeroLoop;
+      syncHeroLoop();
     })();
+
+    // Tek noktadan arka plan animasyon kontrolü (video/foto modal veya sekme değişiminde 0 CPU)
+    window.noxSyncMotionState = function () {
+      if (window._noxSyncHeroLoop) window._noxSyncHeroLoop();
+      if (window._noxSyncSnowLoop) window._noxSyncSnowLoop();
+    };
+    document.addEventListener('visibilitychange', () => window.noxSyncMotionState());
 
     /* =========================================================================
        4. KORUMALI VIDEO MODAL
@@ -1550,9 +1578,10 @@
 
       videoFallback.classList.add('hidden');
       modalVideoPlayer.classList.remove('hidden');
-      modalVideoPlayer.setAttribute('preload', 'auto');
+      modalVideoPlayer.setAttribute('preload', 'metadata');
       modalVideoPlayer.src = p.video;
       videoModal.classList.remove('hidden');
+      if (window.noxSyncMotionState) window.noxSyncMotionState();
       modalVideoPlayer.load();
 
       const startPlayback = () => {
@@ -1580,6 +1609,7 @@
       modalVideoPlayer.pause();
       modalVideoPlayer.removeAttribute('src');
       modalVideoPlayer.load();
+      if (window.noxSyncMotionState) window.noxSyncMotionState();
     }
 
     document.getElementById('closeVideoModal').addEventListener('click', videoKapat);
@@ -1712,11 +1742,20 @@
           </div>`;
       }
 
+      let lastSubmitTs = 0;
+
       form.addEventListener('submit', async event => {
         event.preventDefault();
 
         const honey = form.querySelector('input[name="_honey"]');
         if (honey && honey.value) return;
+
+        const nowTs = Date.now();
+        if (nowTs - lastSubmitTs < 15000) {
+          const waitSec = Math.ceil((15000 - (nowTs - lastSubmitTs)) / 1000);
+          showStatus('warning', `Lütfen yeni bir talep göndermeden önce ${waitSec} saniye bekleyin.`);
+          return;
+        }
 
         const category = categoryEl.value.trim();
         const senderEmail = emailEl.value.trim();
@@ -1775,6 +1814,7 @@
             throw new Error(data.message || 'Gönderim başarısız oldu.');
           }
 
+          lastSubmitTs = Date.now();
           form.reset();
           showStatus(
             'success',
@@ -1845,6 +1885,29 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // Footer dev NOX DESIGN yazisi icin 1 kez uretilen hafif grain dokusu (GPU dostu)
+    (function buildWordmarkGrain() {
+      const imgEl = document.getElementById('noxGrainImage');
+      if (!imgEl) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const g = c.getContext('2d');
+        const img = g.createImageData(128, 128);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.random() > 0.5 ? 255 : 0;
+          d[i] = v;
+          d[i + 1] = v;
+          d[i + 2] = v;
+          d[i + 3] = Math.floor(Math.random() * 58);
+        }
+        g.putImageData(img, 0, 0);
+        imgEl.setAttribute('href', c.toDataURL('image/png'));
+      } catch (e) {}
+    })();
+
     // Başlangıç render
     renderFiltreler();
     renderProjeler();
@@ -1862,6 +1925,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 45;
+      will-change: transform;
     }
     .nox-winter-tree {
       position: fixed;
@@ -1997,18 +2061,50 @@
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const canvas = document.getElementById('noxSnowCanvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
       let w = window.innerWidth;
       let h = window.innerHeight;
-      const COUNT = Math.min(72, Math.max(36, Math.round(w / 22)));
+      const COUNT = Math.min(44, Math.max(22, Math.round(w / 34)));
+
+      // Sprite onbellekleme (her karede cizgi/arc tekrar cizilmez -> cok daha hizli)
+      const dotSprite = document.createElement('canvas');
+      dotSprite.width = 20;
+      dotSprite.height = 20;
+      const dCtx = dotSprite.getContext('2d');
+      dCtx.beginPath();
+      dCtx.arc(10, 10, 9, 0, Math.PI * 2);
+      dCtx.fillStyle = 'rgba(120, 165, 215, 0.9)';
+      dCtx.fill();
+      dCtx.beginPath();
+      dCtx.arc(10, 10, 4.2, 0, Math.PI * 2);
+      dCtx.fillStyle = '#ffffff';
+      dCtx.fill();
+
+      const crystalSprite = document.createElement('canvas');
+      crystalSprite.width = 36;
+      crystalSprite.height = 36;
+      const cCtx = crystalSprite.getContext('2d');
+      cCtx.translate(18, 18);
+      cCtx.strokeStyle = 'rgba(96, 152, 214, 0.92)';
+      cCtx.lineWidth = 1.9;
+      cCtx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        cCtx.beginPath();
+        cCtx.moveTo(0, 0);
+        cCtx.lineTo(0, -14);
+        cCtx.moveTo(0, -8);
+        cCtx.lineTo(-4, -11.5);
+        cCtx.moveTo(0, -8);
+        cCtx.lineTo(4, -11.5);
+        cCtx.stroke();
+        cCtx.rotate(Math.PI / 3);
+      }
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = window.innerWidth;
         h = window.innerHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = w;
+        canvas.height = h;
       }
       resize();
       window.addEventListener('resize', resize, { passive: true });
@@ -2017,51 +2113,38 @@
         const tier = Math.random();
         const isCrystal = tier > 0.72;
         const size = isCrystal
-          ? 5.5 + Math.random() * 3.8
+          ? 12 + Math.random() * 8
           : tier > 0.35
-            ? 3.2 + Math.random() * 2.1
-            : 1.7 + Math.random() * 1.4;
+            ? 7 + Math.random() * 4.5
+            : 4 + Math.random() * 2.5;
         return {
           x: Math.random() * w,
-          y: startAbove ? -12 - Math.random() * h * 0.3 : Math.random() * h,
-          r: size,
+          y: startAbove ? -20 - Math.random() * 80 : Math.random() * h,
+          s: size,
           isCrystal,
-          vy: (isCrystal ? 1.55 : tier > 0.35 ? 1.2 : 0.85) + Math.random() * 1.15,
-          swayAmp: 0.4 + Math.random() * 0.75,
-          swaySpeed: 0.015 + Math.random() * 0.02,
+          vy: (isCrystal ? 1.55 : tier > 0.35 ? 1.2 : 0.85) + Math.random() * 1.1,
+          swayAmp: 0.4 + Math.random() * 0.7,
+          swaySpeed: 0.015 + Math.random() * 0.018,
           phase: Math.random() * Math.PI * 2,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.022,
-          alpha: isCrystal ? 0.65 + Math.random() * 0.25 : 0.42 + Math.random() * 0.38
+          spin: (Math.random() - 0.5) * 0.02,
+          alpha: isCrystal ? 0.62 + Math.random() * 0.24 : 0.4 + Math.random() * 0.35
         };
       }
 
       const flakes = Array.from({ length: COUNT }, () => createFlake(false));
+      let snowRaf = 0;
+      let last = performance.now();
 
-      function drawCrystal(x, y, r, angle, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-        ctx.strokeStyle = `rgba(96, 152, 214, ${alpha.toFixed(2)})`;
-        ctx.lineWidth = Math.max(1.1, r * 0.16);
-        ctx.lineCap = 'round';
-        for (let i = 0; i < 6; i++) {
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, -r);
-          // Kucuk yan dallar
-          ctx.moveTo(0, -r * 0.58);
-          ctx.lineTo(-r * 0.28, -r * 0.8);
-          ctx.moveTo(0, -r * 0.58);
-          ctx.lineTo(r * 0.28, -r * 0.8);
-          ctx.stroke();
-          ctx.rotate(Math.PI / 3);
-        }
-        ctx.restore();
+      function isBlocked() {
+        const vm = document.getElementById('videoModal');
+        const pm = document.getElementById('photoModal');
+        return document.hidden || (vm && !vm.classList.contains('hidden')) || (pm && !pm.classList.contains('hidden'));
       }
 
-      let last = performance.now();
       function frame(now) {
+        snowRaf = 0;
+        if (isBlocked()) return;
         const dt = Math.min(2.5, Math.max(0.4, (now - last) / 16.67));
         last = now;
         ctx.clearRect(0, 0, w, h);
@@ -2071,31 +2154,45 @@
           f.phase += f.swaySpeed * dt;
           f.y += f.vy * dt;
           f.x += Math.sin(f.phase) * f.swayAmp * dt;
-          f.angle += f.spin * dt;
-
-          if (f.y > h + 16) {
+          if (f.y > h + 20) {
             flakes[i] = createFlake(true);
             continue;
           }
-          if (f.x > w + 16) f.x = -16;
-          if (f.x < -16) f.x = w + 16;
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
 
+          ctx.globalAlpha = f.alpha;
+          const half = f.s * 0.5;
           if (f.isCrystal) {
-            drawCrystal(f.x, f.y, f.r, f.angle, f.alpha);
+            f.angle += f.spin * dt;
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            ctx.drawImage(crystalSprite, -half, -half, f.s, f.s);
+            ctx.restore();
           } else {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(120, 165, 215, ${f.alpha.toFixed(2)})`;
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r * 0.45, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.25).toFixed(2)})`;
-            ctx.fill();
+            ctx.drawImage(dotSprite, f.x - half, f.y - half, f.s, f.s);
           }
         }
-        requestAnimationFrame(frame);
+        ctx.globalAlpha = 1;
+        snowRaf = requestAnimationFrame(frame);
       }
-      requestAnimationFrame(frame);
+
+      function syncSnowLoop() {
+        if (isBlocked()) {
+          if (snowRaf) {
+            cancelAnimationFrame(snowRaf);
+            snowRaf = 0;
+          }
+          ctx.clearRect(0, 0, w, h);
+        } else if (!snowRaf) {
+          last = performance.now();
+          snowRaf = requestAnimationFrame(frame);
+        }
+      }
+
+      window._noxSyncSnowLoop = syncSnowLoop;
+      syncSnowLoop();
     })();
   </script>
   <!-- YILBASI TEMASI BITIS -->

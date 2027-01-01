@@ -1,76 +1,2103 @@
-<!doctype html>
-<html lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-const isMobileOrTablet = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent)
-  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (window.innerWidth <= 900 || isMobileOrTablet) {
-  window.location.replace('mobile.html');
-}
-</script>
-<title>NOX — Tasarım & Hareket</title>
-<meta name="description" content="Altı tasarımcının grafik tasarım, animasyon ve ortak projelerden oluşan portfolyosu.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOX Design — Resmi Portfolyo | After Effects &amp; Motion Graphics</title>
+  <meta name="description" content="NOX Design (noxdesign.online) resmi portfolyo sitesi. Cengizhan Yeşilyurt yönetiminde 2D/3D hareketli grafik, konsept reklam filmleri, kinetik tipografi ve VFX çalışmaları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Temel tipografi ve seçim koruması */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Hero mimari ince grid arka planı */
+    .hero-grid {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(ellipse 72% 55% at 50% -10%, rgba(0, 229, 195, 0.10), rgba(37, 99, 235, 0.06) 45%, transparent 78%),
+        linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+        linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Minimal resmi ekip kartları */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .team-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .team-card:hover {
+      transform: translate3d(0, -4px, 0);
+      border-color: #94a3b8;
+      box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.18);
+    }
+    .team-portrait {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #f1f5f9;
+      overflow: hidden;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .team-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.84) contrast(1.02);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .team-card:hover .team-portrait img {
+      transform: scale(1.035);
+      filter: saturate(1) contrast(1.03);
+    }
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (max-width: 640px) {
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Dev Netlify tarzı dokulu (grain) gradyan NOX DESIGN yazısı */
+    .nox-giant-wordmark-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding-top: 18px;
+      background: #fafaf9;
+      user-select: none;
+      pointer-events: none;
+    }
+    .nox-giant-wordmark-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: -1.4%;
+    }
+
+    /* Kaydırma animasyonu */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Modal animasyonu */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.97) translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .modal-panel {
+      animation: modalPop 0.2s ease-out;
+    }
+
+    /* Toast bildirimi */
+    #noxToast {
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    /* Hareket hassasiyeti desteği */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .team-card:hover { transform: none; }
+    }
+
+    /* İletişim formu seçim ve odak stilleri */
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .nox-field {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .nox-field::placeholder {
+      color: #94a3b8;
+    }
+    .nox-field:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .nox-field:disabled {
+      background-color: #f8fafc;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* Photoshop ve fotoğraf çalışmaları vitrini */
+    .photo-filter {
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .photo-filter:hover { transform: translateY(-2px); }
+    .photo-filter.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .photo-grid {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .photo-grid::-webkit-scrollbar { height: 6px; }
+    .photo-grid::-webkit-scrollbar-track { background: transparent; }
+    .photo-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .photo-grid::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .photo-grid.is-expanded {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+    .photo-card {
+      flex: 0 0 264px;
+      min-width: 0;
+      scroll-snap-align: start;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .photo-grid.is-expanded .photo-card {
+      flex: initial;
+    }
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: 0 16px 30px -14px rgba(15, 23, 42, 0.16);
+    }
+    .photo-card-cover {
+      position: relative;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .photo-card-cover.ps {
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .photo-card-cover.lr {
+      background: linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 100%);
+    }
+    .photo-card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-card-cover.ps img {
+      width: auto;
+      max-width: 84%;
+      height: 90%;
+      object-fit: contain;
+      border-radius: 6px;
+      filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+    }
+    .photo-card:hover .photo-card-cover img { transform: scale(1.035); }
+    .photo-card-badge {
+      position: absolute;
+      z-index: 2;
+      top: 10px;
+      right: 10px;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 6px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+    .photo-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 13px;
+    }
+    .photo-card-meta strong {
+      display: block;
+      color: #0f172a;
+      font-size: 13px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-card-meta small {
+      display: block;
+      margin-top: 3px;
+      color: #64748b;
+      font-size: 11px;
+    }
+    #photoModalImage {
+      max-width: 100%;
+      max-height: calc(90vh - 86px);
+      object-fit: contain;
+    }
+    .photo-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .photo-nav-btn:hover:not(:disabled) {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .photo-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    @media (max-width: 1024px) {
+      .photo-grid.is-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .photo-grid.is-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .photo-card { flex: 0 0 228px; }
+      .photo-card-cover { height: 185px; }
+    }
+  </style>
 </head>
-<body><button id="intro-screen" type="button" aria-label="NOX giriş ekranı. Siteye girmek için tıkla"><video class="intro-background-video" data-src="videos/bayrak.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="intro-background-overlay" aria-hidden="true"></span><span class="intro-content"><span class="nox-transform"><span class="selection-box" aria-hidden="true"><i class="selection-handle handle-tl"></i><i class="selection-handle handle-tm"></i><i class="selection-handle handle-tr"></i><i class="selection-handle handle-ml"></i><i class="selection-handle handle-mr"></i><i class="selection-handle handle-bl"></i><i class="selection-handle handle-bm"></i><i class="selection-handle handle-br"></i></span><span class="intro-wordmark">NOX</span></span><span class="intro-hint">Tıkla ve keşfet</span></span><span class="intro-cursor-field" aria-hidden="true"><span class="logo-grabber"><svg viewBox="0 0 32 42"><path d="M4 3v29l7-7 5 12 6-3-5-11 10-1z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span></span></button>
-<header class="wrap top"><a class="brand" href="#">NOX<b> ✳</b></a><nav class="nav"><a href="#ekip">Ekip</a><a href="#isler">İşler</a><a href="#hakkimizda">Hakkımızda</a></nav><a class="contact" href="#contact">Birlikte üretelim ↗</a></header>
-<main>
-<section class="wrap hero"><div class="hero-copy"><div class="eyebrow">Grafik tasarım · Hareket · Görsel dünya</div><h1>Tasarlıyoruz,<br><span class="stroke">deniyoruz,</span><br><span class="accent">eğleniyoruz.</span></h1><p class="intro">Altı tasarımcı. Grafik tasarım, animasyon ve birlikte üretme merakı.</p><div class="actions"><a class="button" href="#isler">Projeleri gör ↘</a><a class="link" href="#ekip">Ekiple tanış</a></div></div><div class="hero-visual" aria-label="Yörüngesinde tasarım yazılımı logoları dönen stilize dünya"><div class="orb" role="button" tabindex="0" aria-label="Dünyaya tıklayarak yörünge logolarını fırlat" title="Dünyaya tıkla"><svg class="earth-map" viewBox="0 0 320 320" aria-hidden="true"><defs><clipPath id="earthClipNox"><circle cx="160" cy="160" r="158"/></clipPath><linearGradient id="landNox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8dde83"/><stop offset="1" stop-color="#378a58"/></linearGradient></defs><g clip-path="url(#earthClipNox)" fill="url(#landNox)"><path d="M39 82 48 68 63 58 77 57 88 62 99 59 107 67 121 68 130 77 124 86 112 87 106 98 95 101 91 113 81 119 73 110 61 107 57 97 46 94Z"/><path d="m108 48 10-8 14 2 7 8-5 13-12 5-10-7Z"/><path d="m100 111 11 4 10 11 9 7-4 10-8-3-8-10-9-7Z"/><path d="m117 135 14 3 12 11 6 18-6 17-4 18-9 17-7 18-9-9-2-20-8-17 4-18-5-18 4-13Z"/><path d="m143 78 11-8 18 1 12-6 18 5 17-2 15 8 20 2 12 11-7 11-16 1-9 8-15-3-10 8-14-1-8 8-14-3-9-10-11 1-8-9-12-1-8-9Z"/><path d="m158 121 13-7 16 5 12 12 3 14-8 12-4 17-10 16-8 16-9-5-7-17-4-16-8-12 4-15-3-10Z"/><path d="m205 132 13 5 9 12 10 3 7 11-5 8-11-5-8-11-10-7Z"/><path d="m224 176 12 5 9 11-2 12-12-2-9-10Z"/><path d="m243 219 13-7 15 4 9 11-8 12-17 2-13-8Z"/><path d="m275 145 5 4-2 9-5-3Z"/></g><g clip-path="url(#earthClipNox)" fill="none" stroke="#e3f7ff" stroke-linecap="round" opacity=".28"><path d="M28 126c38-21 61-21 91-9" stroke-width="7"/><path d="M159 49c36 9 61 24 91 46" stroke-width="6"/><path d="M107 260c46 17 86 17 132 2" stroke-width="5"/></g><circle cx="160" cy="160" r="157" fill="none" stroke="#c4f4ff" stroke-opacity=".32" stroke-width="2"/></svg></div><div class="orbit-system" aria-label="After Effects, Illustrator, Photoshop ve Visual Studio yörüngesi"><div class="orbit-track"></div><span class="orbit-item"><span class="orbit-logo orbit-ae" title="Adobe After Effects">Ae</span></span><span class="orbit-item"><span class="orbit-logo orbit-ai" title="Adobe Illustrator">Ai</span></span><span class="orbit-item"><span class="orbit-logo orbit-id" title="Adobe InDesign">Id</span></span><span class="orbit-item"><span class="orbit-logo orbit-lr" title="Adobe Lightroom">Lr</span></span><span class="orbit-item"><span class="orbit-logo orbit-ps" title="Adobe Photoshop">Ps</span></span><span class="orbit-item"><span class="orbit-logo orbit-vs" title="Visual Studio"><svg viewBox="0 0 48 48" role="img" aria-label="Visual Studio"><path fill="#1683d8" d="M34.3 3.5 14 21.5 5.6 15 2 16.8v14.4l3.6 1.8L14 26.5l20.3 18L46 40.6V7.4L34.3 3.5Zm.1 8.9v24L19.3 24 34.4 12.4ZM7.9 20.4l4.8 3.6-4.8 3.6v-7.2Z"/><path fill="#31b9ff" d="m34.4 12.4-15.1 11.6 15.1 12V12.4Z"/></svg></span></span></div></div></section>
-<div class="ticker"><div class="ticker-track">GÖRSEL KİMLİK <span>✳</span> AFTER EFFECTS <span>✳</span> ILLUSTRATOR <span>✳</span> INDESIGN <span>✳</span> LIGHTROOM <span>✳</span> PHOTOSHOP <span>✳</span> HAREKETLİ GRAFİK <span>✳</span> TİPOGRAFİ <span>✳</span>GÖRSEL KİMLİK <span>✳</span> AFTER EFFECTS <span>✳</span> ILLUSTRATOR <span>✳</span> INDESIGN <span>✳</span> LIGHTROOM <span>✳</span> PHOTOSHOP <span>✳</span> HAREKETLİ GRAFİK <span>✳</span> TİPOGRAFİ <span>✳</span></div></div>
-<section class="wrap section section-team" id="ekip"><div class="section-head"><div><div class="eyebrow">Takım</div><h2>Farklı bakışlar.<br>Ortak bir dil.</h2></div><div class="mono">EMİR · FEYZA · CENGİZHAN · AYDIN · TUĞÇE · SÜMEYRA</div></div><div class="team"><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Emir"><span class="initial">E</span><h3>Emir</h3><p>Grafik tasarım · After Effects</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Feyza"><span class="initial">F</span><h3>Feyza</h3><p>Lightroom · Photoshop · After Effects</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Cengizhan"><span class="initial">C</span><h3>Cengizhan</h3><p>Web tasarımı · After Effects</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Aydın"><span class="initial">A</span><h3>Aydın</h3><p>Grafik tasarım · Görsel iletişim</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Tuğçe"><span class="initial">T</span><h3>Tuğçe</h3><p>Grafik tasarım · Görsel iletişim</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article><article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-profile="Sümeyra"><span class="initial">S</span><h3>Sümeyra</h3><p>Grafik tasarım · Görsel iletişim</p><span class="arrow">↗</span><span class="card-lights" aria-hidden="true"><i></i><i></i><i></i></span></article></div></section>
-<dialog id="profileDialog" aria-labelledby="profileTitle"><div class="profile-inner"><div class="profile-top"><span class="eyebrow">KİŞİSEL PORTFOLYO</span><button class="profile-close" type="button" aria-label="Profili kapat">×</button></div><div class="profile-layout"><section class="profile-identity"><div class="profile-portrait" aria-hidden="true"></div><h2 class="profile-title" id="profileTitle">Emir</h2><p class="profile-intro">Kişisel tanıtım, ilgi alanları ve tasarım yaklaşımı bu alana eklenecek.</p><div class="profile-tags"><span>Grafik tasarım</span><span>Hareketli grafik</span><span>Bireysel çalışmalar</span></div></section><section class="profile-projects" aria-label="Seçili işler"><div class="profile-work-head"><h3>Seçili işler</h3><span class="mono">BİREYSEL</span></div><div class="profile-work-grid"><article class="profile-work"><span class="profile-work-kicker">01 / GÖRSEL DENEY</span><span class="placeholder-mark">✳</span><div><strong>Çalışma 01</strong><small>Kişisel tasarım seçkisi</small></div></article><article class="profile-work"><span class="profile-work-kicker">02 / HAREKET</span><span class="placeholder-mark">↗</span><div><strong>Çalışma 02</strong><small>Kişisel tasarım seçkisi</small></div></article></div></section></div></div></dialog><dialog id="workDetailDialog" aria-labelledby="workDetailTitle"><div class="work-detail-inner"><div class="work-detail-top"><div><span class="eyebrow">SEÇİLİ ÇALIŞMA</span><h2 id="workDetailTitle">Türkiye — Bizim Çocuklar</h2><p id="workDetailCaption">Feyza · Afiş tasarımı</p></div><button class="work-detail-close" type="button" aria-label="Çalışmayı kapat">×</button></div><div class="work-detail-stage"><img id="workDetailImage" src="" alt=""><iframe id="workDetailFrame" src="about:blank" title="Dergi önizlemesi" hidden></iframe></div><a class="work-detail-pdf" id="workDetailPdf" href="#" target="_blank" rel="noopener" hidden>PDF dosyasını aç ↗</a></div></dialog><section class="wrap section section-work" id="isler"><div class="section-head"><div><div class="eyebrow">Adobe uygulama seçkisi</div><h2>Fikirden forma.</h2></div><div class="mono">MOTION · GÖRSEL TASARIM · ORTAK İŞLER</div></div><div class="tool-filters" role="tablist" aria-label="Adobe programına göre çalışmaları filtrele"><button class="tool-filter" type="button" role="tab" aria-selected="true" data-filter="after-effects" data-short="Ae"><span class="tool-icon tool-ae">Ae</span><span>After Effects</span></button><button class="tool-filter" type="button" role="tab" aria-selected="false" data-filter="photoshop" data-short="Ps"><span class="tool-icon tool-ps">Ps</span><span>Photoshop</span></button><button class="tool-filter" type="button" role="tab" aria-selected="false" data-filter="illustrator" data-short="Ai"><span class="tool-icon tool-ai">Ai</span><span>Illustrator</span></button><button class="tool-filter" type="button" role="tab" aria-selected="false" data-filter="lightroom" data-short="Lr"><span class="tool-icon tool-lr">Lr</span><span>Lightroom</span></button><button class="tool-filter" type="button" role="tab" aria-selected="false" data-filter="indesign" data-short="Id"><span class="tool-icon tool-id">Id</span><span>InDesign</span></button></div><div class="work-grid" id="workGrid"><button class="work video-work" data-app="after-effects" type="button" data-title="Sahibinden" data-src="videos/Sahibinden.mp4" data-caption="After Effects · Ortak çalışma"><span class="project-cover cover-sahibinden"><span class="cover-kicker">AFTER EFFECTS / MOTION STUDY</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo sahibinden-logo" src="images/sahibinden-logo.png" alt="sahibinden.com logosu"><span class="cover-orbit"></span><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">MARKA MOTION <b>↗</b></span></span><span class="work-meta"><span><strong>Sahibinden</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work video-work" data-app="after-effects" type="button" data-title="Spotify" data-src="videos/Spotify.mp4" data-caption="After Effects · Ortak çalışma"><span class="project-cover cover-spotify"><span class="cover-kicker">AFTER EFFECTS / MOTION STUDY</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo spotify-logo" src="images/spotify-full-logo-white.png" alt="Spotify logosu"><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">MÜZİKLE HAREKET <b>↗</b></span></span><span class="work-meta"><span><strong>Spotify</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work video-work spotify-edit-work" data-app="after-effects" type="button" data-title="Spotify Edit" data-src="videos/Spotify-Edit.mp4" data-caption="After Effects · Ortak çalışma" data-credit-photo="true"><span class="project-cover cover-spotify spotify-edit-cover"><img class="spotify-artist-photo" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Sabrina_Carpenter_-_O2_Arena_2025_-_102_%28portrait%29.jpg" alt="Sabrina Carpenter sahnede" referrerpolicy="no-referrer"><span class="spotify-artist-shade"></span><span class="cover-kicker">AFTER EFFECTS / SPOTIFY EDIT</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo spotify-logo" src="images/spotify-full-logo-white.png" alt="Spotify logosu"><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">SPOTIFY EDIT <b>↗</b></span></span><span class="work-meta"><span><strong>Spotify Edit</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work video-work" data-app="after-effects" type="button" data-title="Yemeksepeti" data-src="videos/Yemeksepeti.mp4" data-caption="After Effects · Ortak çalışma"><span class="project-cover cover-yemeksepeti"><span class="cover-kicker">AFTER EFFECTS / MOTION STUDY</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo yemeksepeti-logo" src="images/yemeksepeti-logo.png" alt="Yemeksepeti logosu"><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">MARKA ANİMASYONU <b>↗</b></span></span><span class="work-meta"><span><strong>Yemeksepeti</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work video-work" data-app="after-effects" type="button" data-title="Hangi Kredi" data-src="videos/hangi-kredi.mp4.mp4" data-caption="After Effects · Ortak çalışma"><span class="project-cover cover-hangi-kredi"><span class="cover-kicker">AFTER EFFECTS / HANGİ KREDİ</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo brand-logo-hangi-kredi" src="images/HangiKredi-Logo.svg" alt="HangiKredi" loading="lazy"><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">MARKA ANİMASYONU <b>↗</b></span></span><span class="work-meta"><span><strong>Hangi Kredi</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work video-work" data-app="after-effects" type="button" data-title="Sigortam.net" data-src="videos/comp-1.mp4.mp4" data-caption="After Effects · Ortak çalışma"><span class="project-cover cover-sigortam-net"><span class="cover-kicker">AFTER EFFECTS / BRAND MOTION</span><span class="cover-ae" aria-label="After Effects">Ae</span><img class="cover-brand-logo brand-logo-sigortam-net" src="images/Sigortam-Net-Logo.svg" alt="Sigortam.net" loading="lazy"><span class="cover-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cover-play" aria-hidden="true">▶</span><span class="cover-bottom">MARKA ANİMASYONU <b>↗</b></span></span><span class="work-meta"><span><strong>Sigortam.net</strong><small>After Effects · Ortak çalışma</small></span></span></button><button class="work portfolio-image-work" type="button" data-app="photoshop" data-title="Türkiye — Bizim Çocuklar" data-work-image="images/Turkiye-Feyza.jpeg" data-caption="Photoshop · Afiş tasarımı · Feyza"><span class="project-cover cover-photoshop"><span class="cover-kicker">PHOTOSHOP / POSTER STUDY</span><span class="cover-ae cover-ps">Ps</span><img class="photoshop-poster" src="images/Turkiye-Feyza.jpeg" alt="Türkiye — Bizim Çocuklar afiş tasarımı"><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">AFİŞ TASARIMI <b>↗</b></span></span><span class="work-meta"><span><strong>Türkiye — Bizim Çocuklar</strong><small>Photoshop · Feyza</small></span></span></button><button class="work portfolio-image-work" type="button" data-app="photoshop" data-title="Deküki’nin Rüyası" data-work-image="images/Dekukinin-Ruyasi-Feyza-1.png" data-pdf="pdfs/Dekukinin-Ruyasi-Feyza.pdf" data-caption="Photoshop · Afiş tasarımı · Feyza"><span class="project-cover cover-photoshop"><span class="cover-kicker">PHOTOSHOP / POSTER STUDY</span><span class="cover-ae cover-ps">Ps</span><img class="photoshop-poster" src="images/Dekukinin-Ruyasi-Feyza-1.png" alt="Deküki’nin Rüyası afiş tasarımı"><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">AFİŞ TASARIMI <b>↗</b></span></span><span class="work-meta"><span><strong>Deküki’nin Rüyası</strong><small>Photoshop · Feyza</small></span></span></button><button class="work portfolio-image-work" type="button" data-app="photoshop" data-title="Neşe &amp; Keder Üzerine" data-work-image="images/Nese-ve-Keder-Feyza-1.png" data-pdf="pdfs/Nese-ve-Keder-Feyza.pdf" data-caption="Photoshop · Afiş tasarımı · Feyza"><span class="project-cover cover-photoshop"><span class="cover-kicker">PHOTOSHOP / POSTER STUDY</span><span class="cover-ae cover-ps">Ps</span><img class="photoshop-poster" src="images/Nese-ve-Keder-Feyza-1.png" alt="Neşe ve Keder Üzerine afiş tasarımı"><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">AFİŞ TASARIMI <b>↗</b></span></span><span class="work-meta"><span><strong>Neşe &amp; Keder Üzerine</strong><small>Photoshop · Feyza</small></span></span></button><button class="work portfolio-image-work sumeyra-poster-work" type="button" data-app="photoshop" data-title="Kocakarının Hikayesi" data-work-image="images/Kocakarinin-Hikayesi-Sumeyra.png" data-pdf="pdfs/Kocakarinin-Hikayesi-Sumeyra.pdf" data-caption="Photoshop · Afiş tasarımı · Sümeyra"><span class="project-cover cover-sumeyra"><span class="cover-kicker">PHOTOSHOP / POSTER STUDY</span><span class="cover-ae cover-ps">Ps</span><img class="photoshop-poster" src="images/Kocakarinin-Hikayesi-Sumeyra.png" alt="Mesnevi’den Kocakarının Hikayesi afişi"><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">AFİŞ TASARIMI <b>↗</b></span></span><span class="work-meta"><span><strong>Kocakarının Hikayesi</strong><small>Photoshop · Sümeyra</small></span></span></button><button class="work portfolio-image-work indesign-magazine-work" type="button" data-app="indesign" data-title="Amaryllis — Çiçek Dergisi" data-work-image="images/CicekDergisi-Feyza.png" data-pdf="pdfs/CicekDergisi-Feyza.pdf" data-work-viewer="pdf" data-caption="InDesign · 16 sayfa · Feyza"><span class="project-cover cover-indesign"><img class="indesign-cover" src="images/CicekDergisi-Feyza.png" alt="Amaryllis dergisinin kapak tasarımı"><span class="indesign-shade"></span><span class="cover-kicker">INDESIGN / EDITORIAL STUDY</span><span class="indesign-badge">Id</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">ÇİÇEK DERGİSİ <b>↗</b></span></span><span class="work-meta"><span><strong>Amaryllis — Çiçek Dergisi</strong><small>InDesign · 16 sayfa · Feyza</small></span></span></button><button class="work portfolio-image-work illustrator-work" type="button" data-app="illustrator" data-title="Halil Cibran — Ermiş" data-work-image="images/Halil-Cibran-Ermis-Sumeyra.png" data-pdf="pdfs/Halil-Cibran-Ermis-Sumeyra.pdf" data-caption="Illustrator · İllüstrasyon · Sümeyra"><span class="project-cover cover-illustrator"><img class="illustrator-cover" src="images/Halil-Cibran-Ermis-Sumeyra.png" alt="Halil Cibran Ermiş illüstrasyonu"><span class="illustrator-shade"></span><span class="cover-kicker">ILLUSTRATOR / ILLUSTRATION</span><span class="illustrator-badge">Ai</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">GÖRSEL ANLATIM <b>↗</b></span></span><span class="work-meta"><span><strong>Halil Cibran — Ermiş</strong><small>Illustrator · Sümeyra</small></span></span></button><button class="work portfolio-image-work audi-magazine-work" type="button" data-app="indesign" data-title="Audi RS6 — Dergi Tasarımı" data-work-image="images/Audi-RS6-Dergisi-Cengizhan.png" data-pdf="pdfs/Audi-RS6-Dergisi-Cengizhan.pdf" data-work-viewer="pdf" data-caption="InDesign · 16 sayfa · Cengizhan"><span class="project-cover cover-audi"><img class="audi-cover" src="images/Audi-RS6-Dergisi-Cengizhan.png" alt="Audi RS6 dergi kapağı"><span class="audi-shade"></span><span class="cover-kicker">INDESIGN / EDITORIAL STUDY</span><span class="indesign-badge">Id</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">OTOMOTİV EDİTORYALİ <b>↗</b></span></span><span class="work-meta"><span><strong>Audi RS6 — Dergi Tasarımı</strong><small>InDesign · 16 sayfa · Cengizhan</small></span></span></button><button class="work portfolio-image-work illustrator-work tugce-editorial-work" type="button" data-app="illustrator" data-title="Kum ve Köpük" data-work-image="images/Kum-ve-Kopuk-Tugce.png" data-pdf="pdfs/Kum-ve-Kopuk-Tugce.pdf" data-caption="Illustrator · İllüstrasyon · Tuğçe"><span class="project-cover cover-tugce-kum"><img class="illustrator-cover" src="images/Kum-ve-Kopuk-Tugce.png" alt="Kum ve Köpük şiir afişi"><span class="illustrator-shade"></span><span class="cover-kicker">ILLUSTRATOR / POETRY STUDY</span><span class="illustrator-badge">Ai</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">KIYIDAN BİR HİKÂYE <b>↗</b></span></span><span class="work-meta"><span><strong>Kum ve Köpük</strong><small>Illustrator · Tuğçe</small></span></span></button><button class="work portfolio-image-work illustrator-work tugce-editorial-work" type="button" data-app="illustrator" data-title="Acı Üzerine" data-work-image="images/Aci-Uzerine-Tugce.png" data-pdf="pdfs/Aci-Uzerine-Tugce.pdf" data-caption="Illustrator · İllüstrasyon · Tuğçe"><span class="project-cover cover-tugce-aci"><img class="illustrator-cover" src="images/Aci-Uzerine-Tugce.png" alt="Acı Üzerine şiir afişi"><span class="illustrator-shade"></span><span class="cover-kicker">ILLUSTRATOR / POETRY STUDY</span><span class="illustrator-badge">Ai</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">DUYGUNUN İZİ <b>↗</b></span></span><span class="work-meta"><span><strong>Acı Üzerine</strong><small>Illustrator · Tuğçe</small></span></span></button><button class="work portfolio-image-work lightroom-work" type="button" data-app="lightroom" data-title="Taşın Hafızası" data-work-image="images/Lightroom-Museum.jpeg" data-caption="Lightroom · Fotoğraf düzenleme"><span class="project-cover cover-lightroom"><img class="lightroom-photo" src="images/Lightroom-Museum.jpeg" alt="Müze salonunda heykeller ve sütunlar"><span class="lightroom-shade"></span><span class="cover-kicker">LIGHTROOM / PHOTO STUDY</span><span class="lightroom-badge">Lr</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">IŞIK VE DOKU <b>↗</b></span></span><span class="work-meta"><span><strong>Taşın Hafızası</strong><small>Lightroom · Fotoğraf düzenleme</small></span></span></button><button class="work portfolio-image-work lightroom-work" type="button" data-app="lightroom" data-title="Sessiz Kıyı" data-work-image="images/Lightroom-Lake.jpeg" data-caption="Lightroom · Fotoğraf düzenleme"><span class="project-cover cover-lightroom"><img class="lightroom-photo" src="images/Lightroom-Lake.jpeg" alt="Ağaçların arasından görünen turkuaz göl"><span class="lightroom-shade"></span><span class="cover-kicker">LIGHTROOM / PHOTO STUDY</span><span class="lightroom-badge">Lr</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">DOĞANIN TONLARI <b>↗</b></span></span><span class="work-meta"><span><strong>Sessiz Kıyı</strong><small>Lightroom · Fotoğraf düzenleme</small></span></span></button><button class="work portfolio-image-work lightroom-work" type="button" data-app="lightroom" data-title="Bahara Bakış" data-work-image="images/Lightroom-Blossoms.jpeg" data-caption="Lightroom · Fotoğraf düzenleme"><span class="project-cover cover-lightroom"><img class="lightroom-photo" src="images/Lightroom-Blossoms.jpeg" alt="Mavi gökyüzü önünde açan pembe çiçekler"><span class="lightroom-shade"></span><span class="cover-kicker">LIGHTROOM / PHOTO STUDY</span><span class="lightroom-badge">Lr</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">RENK VE ODAK <b>↗</b></span></span><span class="work-meta"><span><strong>Bahara Bakış</strong><small>Lightroom · Fotoğraf düzenleme</small></span></span></button><button class="work portfolio-image-work lightroom-work" type="button" data-app="lightroom" data-title="You or Me" data-work-image="images/Lightroom-You-or-Me.jpeg" data-caption="Lightroom · Fotoğraf düzenleme"><span class="project-cover cover-lightroom"><img class="lightroom-photo" src="images/Lightroom-You-or-Me.jpeg" alt="You or Me adlı dokulu portre eseri"><span class="lightroom-shade"></span><span class="cover-kicker">LIGHTROOM / PHOTO STUDY</span><span class="lightroom-badge">Lr</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">SANATIN DETAYI <b>↗</b></span></span><span class="work-meta"><span><strong>You or Me</strong><small>Lightroom · Fotoğraf düzenleme</small></span></span></button><button class="work portfolio-image-work lightroom-work" type="button" data-app="lightroom" data-title="Bulutların Ardında" data-work-image="images/Lightroom-Clouds.jpeg" data-caption="Lightroom · Fotoğraf düzenleme"><span class="project-cover cover-lightroom"><img class="lightroom-photo" src="images/Lightroom-Clouds.jpeg" alt="Bulutlu gökyüzü ve yeşil arazi, tren penceresinden görünüm"><span class="lightroom-shade"></span><span class="cover-kicker">LIGHTROOM / PHOTO STUDY</span><span class="lightroom-badge">Lr</span><span class="cover-play" aria-hidden="true">↗</span><span class="cover-bottom">GÖKYÜZÜNE BAK <b>↗</b></span></span><span class="work-meta"><span><strong>Bulutların Ardında</strong><small>Lightroom · Fotoğraf düzenleme</small></span></span></button></div><div class="work-empty" id="workEmpty" hidden><span class="work-empty-icon">Ae</span><strong>Bu vitrindeki çalışmalar yolda</strong><small>Bu programa ait işler eklendikçe burada görünecek.</small></div></section>
-<section class="wrap section about section-about" id="hakkimizda"><div><div class="eyebrow">Biz kimiz?</div><h2>Aynı masada<br>başka dünyalar.</h2></div><p>Grafik tasarım ve animasyonun kesiştiği yerde buluşuyoruz. <strong>Farklı fikirleri ortak bir görsel dilde birleştiriyoruz.</strong> Her projeye kendi anlatımını arıyor; merak ediyor, deniyor ve birlikte üretiyoruz.</p></section>
-<section class="wrap contact-band section-contact" id="contact"><div class="contact-main"><div class="eyebrow">İletişim</div><h2>İyi fikirler<br><em>birlikte büyür.</em></h2><p>Yeni bir proje, ortak üretim ya da sadece merhaba demek için NOX ekibiyle tanış.</p><a class="contact-cta" href="#ekip">Ekiple tanış <span>↗</span></a></div><div class="contact-details"><a class="contact-detail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=noxdesiign@gmail.com" target="_blank" rel="noopener noreferrer"><div><span>E-POSTA</span><strong>noxdesiign@gmail.com</strong><small>Bize e-posta gönder</small></div><b>↗</b></a><a class="contact-detail" href="https://www.instagram.com/keff.design/" target="_blank" rel="noopener noreferrer"><div><span>EMİR — INSTAGRAM</span><strong>@keff.design</strong><small>Emir Instagram profili</small></div><b>↗</b></a><a class="contact-detail" href="https://www.instagram.com/cengodesign/?hl=tr" target="_blank" rel="noopener noreferrer"><div><span>CENGİZHAN — INSTAGRAM</span><strong>@cengodesign</strong><small>Cengizhan Instagram profili</small></div><b>↗</b></a><div class="contact-detail"><div><span>BEHANCE</span><strong>Portfolyo</strong><small>Profil bağlantısı eklenecek</small></div><b>↗</b></div></div></section>
-</main><footer class="wrap"><span><strong>NOX ✳</strong></span><span>Birlikte düşün. Birlikte hareket et.</span><a href="mobile.html">Mobil sürüm ↗</a></footer>
-<dialog id="videoDialog" aria-labelledby="videoDialogTitle"><div class="video-dialog-inner"><div class="video-dialog-top"><span class="eyebrow">NOX / MOTION</span><button class="video-close" type="button" aria-label="Videoyu kapat">×</button></div><div class="video-stage"><video id="projectPlayer" controls playsinline preload="metadata"></video></div><div class="video-dialog-meta"><div><h2 id="videoDialogTitle">Proje</h2><p id="videoDialogCaption">After Effects · Ortak çalışma</p><p class="video-photo-credit" id="videoPhotoCredit" hidden>Kapak fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:Sabrina_Carpenter_-_O2_Arena_2025_-_102_(portrait).jpg" target="_blank" rel="noopener">Raph_PH</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Kapak için kırpıldı.</p></div><span>NOX STUDIO ↗</span></div></div></dialog><script src="script.js"></script></body></html>
+<body class="bg-white text-slate-900" oncontextmenu="return handleContextMenu(event);" ondragstart="return false;">
 
+  <!-- 1. YAPIŞKAN ÜST MENÜ -->
+  <header class="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#ust" class="flex items-center gap-2.5 shrink-0" aria-label="NOX Design Ana Sayfa">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 text-white grid place-items-center shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M5 19V5l14 14V5"/>
+          </svg>
+        </span>
+        <span class="font-extrabold text-[15px] tracking-tight text-slate-900">NOX DESIGN</span>
+      </a>
 
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Ana Menü">
+        <a href="#projeler" class="hover:text-slate-900 transition-colors">Projeler</a>
+        <a href="#goruntucalistirmalari" class="hover:text-slate-900 transition-colors">Görsel Çalışmalar</a>
+        <a href="#ekip" class="hover:text-slate-900 transition-colors">Ekip</a>
+        <a href="#guvenlik" class="hover:text-slate-900 transition-colors">Güvenlik &amp; Doğrulama</a>
+        <a href="#iletisim" class="hover:text-slate-900 transition-colors">İletişim</a>
+      </nav>
 
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Resmi Portfolyo
+        </span>
+        <a href="#iletisim" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+          Proje Başlat
+        </a>
+      </div>
 
+      <!-- Mobil Hamburger Butonu -->
+      <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" aria-expanded="false" class="md:hidden p-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+        <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
 
+    <!-- Mobil Açılır Menü -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5 shadow-sm">
+      <a href="#projeler" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Projeler</a>
+      <a href="#goruntucalistirmalari" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Görsel Çalışmalar</a>
+      <a href="#ekip" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Ekip</a>
+      <a href="#guvenlik" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Güvenlik &amp; Doğrulama</a>
+      <a href="#iletisim" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">İletişim</a>
+      <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">✓ Resmi Portfolyo</span>
+        <a href="#iletisim" class="mobile-nav-link px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold">Proje Başlat</a>
+      </div>
+    </div>
+  </header>
 
+  <!-- 2. HERO ALANI (60 FPS CANLI CANVAS + SENKRONİZE TIMELINE) -->
+  <section id="ust" class="hero-grid border-b border-slate-200 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Sol Sütun -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          Resmi Motion Graphics Stüdyosu
+        </div>
 
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight text-slate-900 leading-[1.06]">
+          Hayal gücünün harekete dönüştüğü yer.
+        </h1>
 
+        <p class="text-base sm:text-[17px] text-slate-600 leading-relaxed">
+          NOX Design, Cengizhan Yeşilyurt yönetiminde 2D/3D hareketli grafik, konsept reklam filmleri, kinetik tipografi ve görsel efekt üreten resmi tasarım stüdyosudur.
+        </p>
 
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projeler" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm">
+            Projeleri İncele
+          </a>
+          <a href="#iletisim" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 text-sm font-semibold transition-colors">
+            Stüdyo ile İletişim
+          </a>
+        </div>
+      </div>
 
+      <!-- Sağ Sütun: Gerçek 60 FPS HTML5 Canvas + Senkronize Mini After Effects Timeline -->
+      <div class="lg:col-span-7">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-900/5 overflow-hidden">
+          <!-- Üst Kontrol Şeridi -->
+          <div class="px-4 py-2.5 border-b border-slate-200 bg-[#f8fafc] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="fpsLabel">60 FPS CANLI</span>
+              </span>
+              <span class="hidden sm:inline text-xs font-semibold text-slate-600 truncate">NOX_Motion_Scene.aep</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-mono font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">After Effects • 1080p60</span>
+              <button id="toggleAnimBtn" type="button" aria-label="Animasyonu durdur veya başlat" class="px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition-colors cursor-pointer">
+                Durdur
+              </button>
+            </div>
+          </div>
 
+          <!-- 60 FPS Canvas Sahnesi -->
+          <div id="canvasContainer" class="relative w-full h-[310px] sm:h-[360px] bg-white overflow-hidden">
+            <canvas id="noxHeroCanvas" class="block w-full h-full"></canvas>
+            <div class="absolute bottom-3 left-3 pointer-events-none flex items-center gap-1.5 bg-white/85 backdrop-blur-sm border border-slate-200/80 px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold text-slate-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              Graph Editor • İnteraktif
+            </div>
+            <div id="canvasTimeOverlay" class="absolute bottom-3 right-3 pointer-events-none bg-slate-900/90 text-white px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold tracking-tight">
+              00:00:00:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 3. MARKA ŞERİDİ -->
+  <div class="border-b border-slate-200 bg-[#f8fafc]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-slate-500 font-bold text-sm sm:text-base tracking-tight">
+      <span class="hover:text-slate-900 transition-colors">HangiKredi</span>
+      <span class="hover:text-slate-900 transition-colors">Sigortam.net</span>
+      <span class="hover:text-slate-900 transition-colors">Yemeksepeti</span>
+      <span class="hover:text-slate-900 transition-colors">Sahibinden</span>
+      <span class="hover:text-slate-900 transition-colors">Otobid</span>
+      <span class="hover:text-slate-900 transition-colors">Beko</span>
+    </div>
+  </div>
 
+  <!-- 4. PROJELER BÖLÜMÜ (SADECE AFTER EFFECTS & MOTION GRAPHICS) -->
+  <section id="projeler" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <div class="mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-3">After Effects &amp; Motion Graphics</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Öne Çıkan Çalışmalar</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+        Tüm hareketli grafik ve konsept reklam işleri özgündür; korumalı video oynatıcı ile sunulmaktadır.
+      </p>
+    </div>
 
+    <!-- Kategori Filtre Sekmeleri -->
+    <div id="filterBar" class="flex flex-wrap gap-2 pb-6 mb-8 border-b border-slate-200" role="tablist" aria-label="Proje Kategorileri"></div>
 
+    <!-- Proje Kartları Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
 
+  <!-- 4B. PHOTOSHOP & FOTOĞRAF ÇALIŞMALARI -->
+  <section id="goruntucalistirmalari" class="border-y border-slate-200 bg-[#f8fafc]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 reveal">
+      <div class="mb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-3">Photoshop &amp; Lightroom</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Görsel Çalışmalar</h2>
+          <p class="text-slate-600 mt-1.5 text-sm sm:text-base max-w-xl">
+            Kaydırarak inceleyebilir veya herhangi bir çalışmaya tıklayıp büyütebilirsiniz.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="photoFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Görsel çalışma kategorileri"></div>
+          <div class="flex items-center gap-1.5 pl-1">
+            <button id="photoPrevBtn" type="button" class="photo-nav-btn" aria-label="Önceki çalışmalar">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="photoNextBtn" type="button" class="photo-nav-btn" aria-label="Sonraki çalışmalar">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button id="photoExpandBtn" type="button" aria-expanded="false"
+              class="h-[34px] px-3 rounded-[10px] border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition-colors">
+              Tümünü Gör
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="photoGrid" class="photo-grid"></div>
+    </div>
+  </section>
 
+  <!-- 5. EKİP BÖLÜMÜ (MİNİMAL, RESMİ STÜDYO DİZİLİMİ) -->
+  <section id="ekip" class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full mb-3">Ekip</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Yaratıcı Ekibimiz</h2>
+        </div>
+        <p class="text-slate-600 text-sm max-w-md sm:text-right">
+          NOX Design projelerini birlikte hayata geçiren resmi tasarım ekibimiz.
+        </p>
+      </div>
 
+      <!-- JS EKIP dizisinden tek sıra 5 sütunlu sade portre kartlar -->
+      <div id="teamGrid" class="team-grid reveal"></div>
+    </div>
+  </section>
 
+  <!-- 6. GÜVENLİK VE DOLANDIRICILIK ÖNLEME BÖLÜMÜ -->
+  <section id="guvenlik" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 reveal">
+    <div class="mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-3">Güvenlik &amp; Doğrulama</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Doğrulanmış Güvenlik &amp; Dolandırıcılık Koruması</h2>
+    </div>
 
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+      <div class="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 grid place-items-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 mb-2">
+          Resmi Doğrulama ve Dolandırıcılık Uyarısı
+        </h3>
+        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-5">
+          <strong class="text-slate-900">noxdesign.online</strong>, NOX Design'ın tek resmi web portalıdır. Sahte Instagram hesaplarından, harici platformlardan veya doğrulanmamış telefon numaralarından "NOX adına" ödeme talep edilmez. Tüm iletişim ve proje süreçleri yalnızca aşağıda botlara karşı gizlenen resmi e-posta adresimiz üzerinden yürütülür.
+        </p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-800">
+          <span class="inline-flex items-center gap-1.5"><span class="text-teal-600">✓</span> Doğrulanmış Dijital Portfolyo</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-teal-600">✓</span> Sahte Site (Phishing) Kilidi</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-teal-600">✓</span> Korumalı Video &amp; İçerik Akışı</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 6B. İLETİŞİM & PROJE TALEP FORMU -->
+  <section id="iletisim" class="border-t border-slate-200 bg-[#f8fafc]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+        <!-- Sol Bilgi Sütunu -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-3">İletişim &amp; Proje Talebi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              Projenizi birlikte hayata geçirelim.
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-[15px] leading-relaxed">
+              Çalışma grubunu seçip e-posta adresinizi ve projenizin detaylarını yazın. Mesajınız doğrudan NOX Design resmi posta kutusuna iletilir.
+            </p>
+          </div>
 
+          <div class="space-y-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3.5 shadow-sm">
+              <span class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Resmi E-posta</span>
+                <span id="contact-safe-email" class="block text-sm font-semibold text-teal-700 mt-0.5 break-all">Yükleniyor...</span>
+              </div>
+            </div>
 
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3.5 shadow-sm">
+              <span class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Geri Dönüş Süresi</span>
+                <p class="text-sm font-semibold text-slate-900 mt-0.5">Genellikle 24 saat içinde yanıtlıyoruz.</p>
+              </div>
+            </div>
 
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3.5 shadow-sm">
+              <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 grid place-items-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Doğrudan &amp; Güvenli İletim</span>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                  Tüm proje görüşmeleri yalnızca resmi <strong class="text-slate-900">noxdesign.online</strong> kanalı üzerinden yürütülür.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
+        <!-- Sağ Form Sütunu -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contactCategory" class="block text-xs font-bold text-slate-700 mb-1.5">
+                  Çalışmanın Grubu <span class="text-rose-500">*</span>
+                </label>
+                <select id="contactCategory" name="calisma_grubu" required class="nox-field cursor-pointer">
+                  <option value="" disabled selected>Bir kategori seçin...</option>
+                  <option value="Konsept Reklam Filmi">Konsept Reklam Filmi</option>
+                  <option value="2D / 3D Hareketli Grafik (After Effects)">2D / 3D Hareketli Grafik (After Effects)</option>
+                  <option value="Kinetik Tipografi">Kinetik Tipografi</option>
+                  <option value="VFX & Kompoziting">VFX &amp; Kompoziting</option>
+                  <option value="Photoshop & Afiş Tasarımı">Photoshop &amp; Afiş Tasarımı</option>
+                  <option value="Lightroom & Fotoğraf Düzenleme">Lightroom &amp; Fotoğraf Düzenleme</option>
+                  <option value="InDesign / Dergi & Editoryal">InDesign / Dergi &amp; Editoryal</option>
+                  <option value="Web Tasarımı">Web Tasarımı</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
 
+              <div>
+                <label for="contactEmail" class="block text-xs font-bold text-slate-700 mb-1.5">
+                  E-posta Adresiniz <span class="text-rose-500">*</span>
+                </label>
+                <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="ornek@mail.com" class="nox-field" />
+              </div>
+            </div>
 
+            <div>
+              <label for="contactName" class="block text-xs font-bold text-slate-700 mb-1.5">
+                Ad Soyad / Marka <span class="text-slate-400 font-medium">(isteğe bağlı)</span>
+              </label>
+              <input id="contactName" name="ad_soyad" type="text" autocomplete="name" placeholder="Örn: Ahmet Yılmaz veya Marka Adı" class="nox-field" />
+            </div>
 
+            <div>
+              <label for="contactMessage" class="block text-xs font-bold text-slate-700 mb-1.5">
+                İstediğiniz Çalışma Hakkında Bilgiler <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="contactMessage" name="proje_detaylari" rows="5" required placeholder="Projenin amacı, yaklaşık süre veya ölçü, hedef teslim tarihi ve varsa referanslarınızdan kısaca bahsedin..." class="nox-field resize-y min-h-[130px]"></textarea>
+            </div>
 
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Gönderdiğiniz bilgiler yalnızca proje talebinize dönüş yapmak için kullanılır.
+              </p>
+              <button id="contactSubmitBtn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed">
+                <svg id="contactSendIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"/>
+                  <path d="M22 2 11 13"/>
+                </svg>
+                <svg id="contactSpinnerIcon" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                  <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+                </svg>
+                <span id="contactSubmitLabel">Gönder</span>
+              </button>
+            </div>
 
+            <div id="contactStatus" class="hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium leading-relaxed" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 7. FOOTER (4 SÜTUN + TELİF + DEV GRADİYAN NOX DESIGN YAZISI) -->
+  <footer id="alt-bilgi" class="border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <h4 class="font-bold text-slate-900 mb-3">NOX Design</h4>
+        <ul class="space-y-2.5 text-slate-600">
+          <li><a href="#projeler" class="hover:text-slate-900 transition-colors">Öne Çıkan Projeler</a></li>
+          <li><a href="#ekip" class="hover:text-slate-900 transition-colors">Ekip</a></li>
+          <li><a href="#guvenlik" class="hover:text-slate-900 transition-colors">Güvenlik &amp; Doğrulama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-3">Hizmetler</h4>
+        <ul class="space-y-2.5 text-slate-600">
+          <li>2D / 3D Hareketli Grafik</li>
+          <li>Konsept Reklam Filmleri</li>
+          <li>Kinetik Tipografi</li>
+          <li>VFX &amp; Kompoziting</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-3">Yasal &amp; Güvenlik</h4>
+        <ul class="space-y-2.5 text-slate-600">
+          <li>Korumalı İçerik Politikası</li>
+          <li>Resmi Alan Adı Kilidi</li>
+          <li>Dolandırıcılık Uyarısı</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-3">Resmi İletişim</h4>
+        <ul class="space-y-2.5 text-slate-600">
+          <li id="safe-email">Yükleniyor...</li>
+          <li>Kurucu: Cengizhan Yeşilyurt</li>
+        </ul>
+      </div>
+    </div>
 
+    <!-- Telif & Resmi Adres Satırı -->
+    <div class="border-t border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© 2027 NOX Design — Tüm hakları saklıdır.</span>
+        <span class="font-semibold text-slate-700">Tek Resmi Adres: noxdesign.online</span>
+      </div>
+    </div>
 
+    <!-- Netlify Tarzı Dokulu Dev Gradyan NOX DESIGN Yazısı -->
+    <div class="nox-giant-wordmark-wrap" aria-hidden="true">
+      <svg class="nox-giant-wordmark-svg" viewBox="0 0 1200 154" preserveAspectRatio="xMidYMax meet" role="img" aria-label="NOX DESIGN">
+        <defs>
+          <linearGradient id="noxNetlifyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0ee6c8"/>
+            <stop offset="22%" stop-color="#00b4d8"/>
+            <stop offset="44%" stop-color="#0047ff"/>
+            <stop offset="66%" stop-color="#2244ff"/>
+            <stop offset="84%" stop-color="#6c6ff0"/>
+            <stop offset="100%" stop-color="#9e8fe8"/>
+          </linearGradient>
 
+          <!-- İnce organik boya/kağıt dokusu (grain) -->
+          <filter id="noxGrainFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="3" seed="7" result="noise"/>
+            <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+            <feComponentTransfer in="grayNoise" result="softNoise">
+              <feFuncR type="linear" slope="0.55" intercept="0.25"/>
+              <feFuncG type="linear" slope="0.55" intercept="0.25"/>
+              <feFuncB type="linear" slope="0.55" intercept="0.25"/>
+            </feComponentTransfer>
+            <feBlend in="SourceGraphic" in2="softNoise" mode="overlay" result="textured"/>
+            <feComposite in="textured" in2="SourceAlpha" operator="in"/>
+          </filter>
 
+          <!-- Harflerin içini maskelemek için hafif ikinci büyük benek dokusu -->
+          <filter id="noxMottleFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.065 0.08" numOctaves="4" seed="14" result="mottle"/>
+            <feColorMatrix type="matrix"
+              values="0 0 0 0 1
+                      0 0 0 0 1
+                      0 0 0 0 1
+                      0 0 0 0.28 -0.06"
+              in="mottle" result="mottleAlpha"/>
+            <feComposite in="mottleAlpha" in2="SourceAlpha" operator="in"/>
+          </filter>
+        </defs>
 
+        <text x="600" y="150"
+          text-anchor="middle"
+          font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="184"
+          font-weight="800"
+          letter-spacing="-6"
+          fill="url(#noxNetlifyGrad)"
+          filter="url(#noxGrainFilter)">NOX DESIGN</text>
 
+        <text x="600" y="150"
+          text-anchor="middle"
+          font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="184"
+          font-weight="800"
+          letter-spacing="-6"
+          fill="#ffffff"
+          filter="url(#noxMottleFilter)"
+          opacity="0.55">NOX DESIGN</text>
+      </svg>
+    </div>
+  </footer>
 
+  <!-- GÖRSEL ÇALIŞMA BÜYÜK ÖNİZLEME -->
+  <div id="photoModal" class="hidden fixed inset-0 z-[210] bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <h3 id="photoModalTitle" class="font-bold text-slate-900 text-base truncate">Görsel Çalışma</h3>
+          <span id="photoModalCaption" class="block mt-0.5 text-[11px] font-semibold text-blue-700">Photoshop</span>
+        </div>
+        <button id="closePhotoModal" type="button" aria-label="Pencereyi Kapat" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 grid place-items-center text-xl cursor-pointer transition-colors">×</button>
+      </div>
+      <div class="h-[calc(92vh-86px)] min-h-[420px] bg-slate-100 grid place-items-center p-4 sm:p-6">
+        <img id="photoModalImage" src="" alt="" draggable="false" />
+      </div>
+    </div>
+  </div>
 
+  <!-- KORUMALI VIDEO OYNATICI MODAL -->
+  <div id="videoModal" class="hidden fixed inset-0 z-[200] bg-slate-900/75 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-panel bg-white border border-slate-200 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-xs grid place-items-center shrink-0">Ae</span>
+          <div class="min-w-0">
+            <h3 id="videoModalTitle" class="font-bold text-slate-900 text-base truncate">Proje Önizleme</h3>
+            <span id="videoModalCategory" class="inline-block mt-0.5 text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">Kategori</span>
+          </div>
+        </div>
+        <button id="closeVideoModal" type="button" aria-label="Pencereyi Kapat" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 grid place-items-center text-xl cursor-pointer transition-colors">×</button>
+      </div>
 
+      <div class="bg-slate-950 relative">
+        <video id="modalVideoPlayer" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline class="w-full max-h-[60vh] block"></video>
+        <span class="absolute bottom-3 right-3 text-[11px] font-semibold text-white/45 pointer-events-none select-none">noxdesign.online</span>
 
+        <!-- Yerel .mp4 dosyası bulunamazsa gösterilen Türkçe bilgi paneli -->
+        <div id="videoFallback" class="hidden p-8 sm:p-10 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600/20 border border-blue-400/30 grid place-items-center mb-4">
+            <svg class="w-6 h-6 text-blue-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold tracking-tight">Yerel Video Önizleme Bilgisi</h4>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md mx-auto leading-relaxed">
+            Canlı önizlemede yerel <code class="font-mono text-blue-200">.mp4</code> dosyası bağlı değil. Kendi <strong>NOX-Portfolio</strong> klasörünüzde ilgili dosya <code class="font-mono text-blue-200" id="videoFallbackPathInline">videos/hangikredi.mp4</code> konumunda bulunduğunda burada otomatik olarak oynatılacaktır.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs font-mono text-blue-200">
+            <span id="videoFallbackPath">videos/hangikredi.mp4</span>
+          </div>
+        </div>
+      </div>
 
+      <div class="px-5 py-3.5 bg-[#f8fafc] border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-600">Dosya: <code id="videoModalPath" class="font-mono font-semibold text-slate-900">videos/</code></span>
+        <span class="text-teal-700 font-semibold">✓ Korumalı Video Akışı • NOX Design</span>
+      </div>
+    </div>
+  </div>
 
+  <!-- GÜVENLİK TOAST -->
+  <div id="noxToast" class="opacity-0 pointer-events-none translate-y-2 fixed bottom-5 right-5 z-[300] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700">
+    Bu içerik NOX Design tarafından korunmaktadır.
+  </div>
 
+  <script>
+    /* =========================================================================
+       1. MERKEZİ AFTER EFFECTS PROJELER DİZİSİ
+       ========================================================================= */
+    const PROJELER = [
+      {
+        id: 1,
+        title: 'HangiKredi Marka Kampanyası',
+        category: 'Konsept Reklam',
+        video: 'videos/hangi-kredi.mp4.mp4',
+        logo: 'images/HangiKredi-Logo.svg',
+        duration: '00:16',
+        tags: ['After Effects', 'Konsept Reklam'],
+        coverBg: 'from-indigo-50 via-white to-orange-50',
+        light: true
+      },
+      {
+        id: 2,
+        title: 'Sigortam.net Görsel Kimlik',
+        category: 'Konsept Reklam',
+        video: 'videos/comp-1.mp4.mp4',
+        logo: 'images/Sigortam-Net-Logo.svg',
+        duration: '00:16',
+        tags: ['After Effects', 'Marka Motion'],
+        coverBg: 'from-sky-50 via-white to-blue-100',
+        light: true
+      },
+      {
+        id: 3,
+        title: 'Yemeksepeti Konsept Reklam',
+        category: 'Konsept Reklam',
+        video: 'videos/Yemeksepeti.mp4',
+        logo: 'images/yemeksepeti-logo.png',
+        duration: '00:10',
+        tags: ['After Effects', '2D Motion'],
+        coverBg: 'from-rose-50 via-white to-pink-100',
+        light: true
+      },
+      {
+        id: 4,
+        title: 'Sahibinden Motion Study',
+        category: '3D & VFX',
+        video: 'videos/Sahibinden.mp4',
+        logo: 'images/sahibinden-logo.png',
+        duration: '00:20',
+        tags: ['After Effects', 'Marka Motion'],
+        coverBg: 'from-amber-200 via-yellow-300 to-amber-300',
+        light: true
+      },
+      {
+        id: 5,
+        title: 'Spotify Motion Study',
+        category: 'Kinetik Tipografi',
+        video: 'videos/Spotify.mp4',
+        logo: 'images/spotify-full-logo-white.png',
+        duration: '00:14',
+        tags: ['After Effects', 'Müzik & Hareket'],
+        coverBg: 'from-zinc-950 via-emerald-950 to-black',
+        light: false
+      },
+      {
+        id: 6,
+        title: 'Spotify Edit',
+        category: 'Kinetik Tipografi',
+        video: 'videos/Spotify-Edit.mp4',
+        logo: 'images/spotify-full-logo-white.png',
+        duration: '00:15',
+        tags: ['After Effects', 'Kurgu', 'Edit'],
+        coverBg: 'from-slate-950 via-emerald-900 to-zinc-950',
+        light: false
+      },
+      {
+        id: 7,
+        title: 'FitFire Uygulama Reklamı',
+        category: 'Konsept Reklam',
+        video: 'videos/FitFire.mp4',
+        brandText: 'FitFire',
+        brandAccent: 'text-orange-400',
+        duration: '00:25',
+        tags: ['After Effects', 'Uygulama Reklamı', 'Konsept Reklam'],
+        coverBg: 'from-zinc-950 via-orange-950 to-neutral-950',
+        light: false
+      }
+    ];
 
+    const GORSEL_CALISMALAR = [
+      { title: 'Türkiye — Bizim Çocuklar', category: 'Photoshop', author: 'Feyza', image: 'images/Turkiye-Feyza.jpeg' },
+      { title: 'Deküki’nin Rüyası', category: 'Photoshop', author: 'Feyza', image: 'images/Dekukinin-Ruyasi-Feyza-1.png' },
+      { title: 'Neşe & Keder Üzerine', category: 'Photoshop', author: 'Feyza', image: 'images/Nese-ve-Keder-Feyza-1.png' },
+      { title: 'Amaryllis — Çiçek Dergisi', category: 'Photoshop', author: 'Feyza', image: 'images/CicekDergisi-Feyza.png' },
+      { title: 'Kocakarının Hikayesi', category: 'Photoshop', author: 'Sümeyra', image: 'images/Kocakarinin-Hikayesi-Sumeyra.png' },
+      { title: 'Halil Cibran — Ermiş', category: 'Photoshop', author: 'Sümeyra', image: 'images/Halil-Cibran-Ermis-Sumeyra.png' },
+      { title: 'Blossoms', category: 'Lightroom', author: 'NOX', image: 'images/Lightroom-Blossoms.jpeg' },
+      { title: 'Clouds', category: 'Lightroom', author: 'NOX', image: 'images/Lightroom-Clouds.jpeg' },
+      { title: 'Lake', category: 'Lightroom', author: 'NOX', image: 'images/Lightroom-Lake.jpeg' },
+      { title: 'Museum', category: 'Lightroom', author: 'NOX', image: 'images/Lightroom-Museum.jpeg' },
+      { title: 'You or Me', category: 'Lightroom', author: 'NOX', image: 'images/Lightroom-You-or-Me.jpeg' }
+    ];
+    let aktifGorselKategori = 'Tümü';
+    let gorselGenisletildi = false;
 
+    function gorselOkGuncelle() {
+      const grid = document.getElementById('photoGrid');
+      const prevBtn = document.getElementById('photoPrevBtn');
+      const nextBtn = document.getElementById('photoNextBtn');
+      if (!grid || !prevBtn || !nextBtn) return;
+      if (gorselGenisletildi) {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        return;
+      }
+      prevBtn.classList.remove('hidden');
+      nextBtn.classList.remove('hidden');
+      prevBtn.disabled = grid.scrollLeft <= 4;
+      nextBtn.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+    }
 
+    function gorselCalismalariFiltrele(kategori) {
+      aktifGorselKategori = kategori;
+      renderGorselFiltreler();
+      renderGorselCalismalari();
+      const grid = document.getElementById('photoGrid');
+      if (grid) grid.scrollTo({ left: 0, behavior: 'smooth' });
+      setTimeout(gorselOkGuncelle, 120);
+    }
 
+    function renderGorselFiltreler() {
+      const bar = document.getElementById('photoFilters');
+      const kategoriler = ['Tümü', 'Photoshop', 'Lightroom'];
+      bar.innerHTML = kategoriler.map(kategori => {
+        const count = kategori === 'Tümü'
+          ? GORSEL_CALISMALAR.length
+          : GORSEL_CALISMALAR.filter(item => item.category === kategori).length;
+        const active = aktifGorselKategori === kategori;
+        return `
+          <button type="button" role="tab" aria-selected="${active}"
+            onclick="gorselCalismalariFiltrele('${kategori}')"
+            class="photo-filter ${active ? 'active' : 'bg-white text-slate-700 border-slate-200'} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold border cursor-pointer">
+            <span>${kategori}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${active ? 'bg-white/15' : 'bg-slate-100 text-slate-600'}">${count}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderGorselCalismalari() {
+      const grid = document.getElementById('photoGrid');
+      const list = aktifGorselKategori === 'Tümü'
+        ? GORSEL_CALISMALAR
+        : GORSEL_CALISMALAR.filter(item => item.category === aktifGorselKategori);
+
+      grid.innerHTML = list.map(item => {
+        const isLightroom = item.category === 'Lightroom';
+        const badge = isLightroom ? 'Lr' : 'Ps';
+        return `
+          <button type="button" class="photo-card" onclick="gorselCalismasiniAc(${GORSEL_CALISMALAR.indexOf(item)})"
+            aria-label="${item.title} görselini aç">
+            <span class="photo-card-cover ${isLightroom ? 'lr' : 'ps'}">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" draggable="false" />
+              <span class="photo-card-badge">${badge}</span>
+            </span>
+            <span class="photo-card-meta">
+              <span class="min-w-0">
+                <strong>${item.title}</strong>
+                <small>${item.category} · ${item.author}</small>
+              </span>
+              <span class="text-slate-400 text-sm shrink-0" aria-hidden="true">↗</span>
+            </span>
+          </button>`;
+      }).join('');
+      requestAnimationFrame(gorselOkGuncelle);
+    }
+
+    (function initPhotoControls() {
+      const grid = document.getElementById('photoGrid');
+      const prevBtn = document.getElementById('photoPrevBtn');
+      const nextBtn = document.getElementById('photoNextBtn');
+      const expandBtn = document.getElementById('photoExpandBtn');
+      if (!grid || !prevBtn || !nextBtn || !expandBtn) return;
+
+      prevBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: -Math.max(280, grid.clientWidth * 0.72), behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: Math.max(280, grid.clientWidth * 0.72), behavior: 'smooth' });
+      });
+      grid.addEventListener('scroll', gorselOkGuncelle, { passive: true });
+      window.addEventListener('resize', gorselOkGuncelle);
+
+      expandBtn.addEventListener('click', () => {
+        gorselGenisletildi = !gorselGenisletildi;
+        grid.classList.toggle('is-expanded', gorselGenisletildi);
+        expandBtn.setAttribute('aria-expanded', String(gorselGenisletildi));
+        expandBtn.textContent = gorselGenisletildi ? 'Tek Satır' : 'Tümünü Gör';
+        gorselOkGuncelle();
+      });
+    })();
+
+    function gorselCalismasiniAc(index) {
+      const item = GORSEL_CALISMALAR[index];
+      if (!item) return;
+      document.getElementById('photoModalTitle').textContent = item.title;
+      document.getElementById('photoModalCaption').textContent = `${item.category} · ${item.author}`;
+      const image = document.getElementById('photoModalImage');
+      image.src = item.image;
+      image.alt = item.title;
+      document.getElementById('photoModal').classList.remove('hidden');
+    }
+
+    function gorselModaliniKapat() {
+      const modal = document.getElementById('photoModal');
+      modal.classList.add('hidden');
+      document.getElementById('photoModalImage').removeAttribute('src');
+    }
+
+    document.getElementById('closePhotoModal').addEventListener('click', gorselModaliniKapat);
+    document.getElementById('photoModal').addEventListener('click', event => {
+      if (event.target.id === 'photoModal') gorselModaliniKapat();
+    });
+
+    const KATEGORILER = ['Tümü', 'Konsept Reklam', '3D & VFX', 'Kinetik Tipografi'];
+    let aktifKategori = 'Tümü';
+
+    function renderFiltreler() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = KATEGORILER.map(kat => {
+        const count = kat === 'Tümü' ? PROJELER.length : PROJELER.filter(p => p.category === kat).length;
+        const active = aktifKategori === kat;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" onclick="kategoriSec('${kat}')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+              active
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+            }">
+            <span>${kat}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${
+              active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
+            }">${count}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderProjeler() {
+      const grid = document.getElementById('projectsGrid');
+      const list = aktifKategori === 'Tümü' ? PROJELER : PROJELER.filter(p => p.category === aktifKategori);
+      grid.innerHTML = list.map(p => {
+        const tagsHtml = p.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${t}</span>`).join('');
+        const gridColor = p.light ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.14)';
+        const badgeCls = p.light
+          ? 'bg-white/85 border-slate-900/10 text-slate-800'
+          : 'bg-white/15 border-white/20 text-white';
+        const durCls = p.light ? 'bg-slate-900/85 text-white' : 'bg-black/50 text-white';
+        const markCls = p.light ? 'text-slate-900/35' : 'text-white/45';
+        const playCls = p.light
+          ? 'bg-slate-900 text-white shadow-md'
+          : 'bg-white text-slate-900 shadow-lg';
+        const coverCenter = p.logo
+          ? `<img src="${p.logo}" alt="${p.title} logosu" loading="lazy" draggable="false"
+                class="relative z-10 max-h-14 max-w-[68%] object-contain transition-transform duration-300 group-hover:scale-105" />`
+          : `<div class="relative z-10 flex items-center gap-2.5 transition-transform duration-300 group-hover:scale-105">
+               <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/40 ${p.brandAccent || 'text-orange-400'} grid place-items-center shadow-inner" aria-hidden="true">
+                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s.5 3.5-2 6c-1.3 1.3-1.5 3-1.5 3S8.5 9.8 8.5 8C6.5 9.8 5 12.6 5 15a7 7 0 0 0 14 0c0-4.5-3.2-7.5-3.2-7.5s-.3 1.8-1.3 2.5C15.5 7 13.5 2 13.5 2Z"/></svg>
+               </span>
+               <span class="text-3xl font-black tracking-tight text-white">${p.brandText || p.title}</span>
+             </div>`;
+        return `
+          <article onclick="videoAc(${p.id})" tabindex="0" role="button" aria-label="${p.title} videosunu aç"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();videoAc(${p.id});}"
+            class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br ${p.coverBg} flex items-center justify-center overflow-hidden p-6 border-b border-slate-100">
+              <div class="absolute inset-0 opacity-60" style="background-image: linear-gradient(to right, ${gridColor} 1px, transparent 1px), linear-gradient(to bottom, ${gridColor} 1px, transparent 1px); background-size: 28px 28px;"></div>
+              ${coverCenter}
+              <div class="absolute bottom-3 left-3 z-10 w-9 h-9 rounded-full ${playCls} grid place-items-center group-hover:scale-110 transition-transform" aria-hidden="true">
+                <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-md backdrop-blur-sm border text-[11px] font-semibold ${badgeCls}">${p.category}</span>
+              <span class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${durCls}">${p.duration}</span>
+              <span class="absolute bottom-3 right-3 z-10 text-[11px] font-semibold ${markCls} pointer-events-none">noxdesign.online</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[15px] text-slate-900 leading-snug">${p.title}</h3>
+                <div class="flex flex-wrap gap-1.5 mt-3 mb-4">${tagsHtml}</div>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-[11px] font-semibold text-teal-700">
+                ✓ Doğrulanmış Özgün İş • NOX Design
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function kategoriSec(kat) {
+      aktifKategori = kat;
+      renderFiltreler();
+      renderProjeler();
+    }
+
+    /* =========================================================================
+       2. MİNİMAL & RESMİ EKİP ÜYELERİ DİZİSİ (5 KİŞİ)
+       ========================================================================= */
+    const EKIP = [
+      {
+        name: 'Cengizhan Yeşilyurt',
+        role: 'Kurucu & Motion Designer',
+        monogram: 'CY',
+        photo: 'images/Cengizhan.jpeg',
+        focus: 'After Effects · Sanat Yönetimi',
+        founder: true
+      },
+      {
+        name: 'Aydın Yoldaş',
+        role: 'Tasarım & After Effects',
+        monogram: 'AY',
+        photo: 'images/Aydin.jpeg',
+        focus: 'Motion Design · Kurgu',
+        founder: false
+      },
+      {
+        name: 'Feyza',
+        role: 'Görsel Tasarım',
+        monogram: 'F',
+        photo: 'images/Feyza.jpeg',
+        focus: 'Photoshop · Afiş & Editoryal',
+        founder: false
+      },
+      {
+        name: 'Tuğçe',
+        role: 'Görsel Tasarım',
+        monogram: 'T',
+        photo: 'images/Tugce.jpeg',
+        focus: 'Illustrator · Kreatif Ekip',
+        founder: false
+      },
+      {
+        name: 'Sümeyra',
+        role: 'Görsel Tasarım',
+        monogram: 'S',
+        photo: 'images/Sumeyra.jpeg',
+        focus: 'Photoshop · İllüstrasyon',
+        founder: false
+      }
+    ];
+
+    function renderEkip() {
+      const grid = document.getElementById('teamGrid');
+      grid.innerHTML = EKIP.map(member => {
+        const badge = member.founder
+          ? '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/85 text-white text-[10px] font-semibold tracking-wide backdrop-blur-sm">Kurucu</span>'
+          : '';
+        return `
+          <article class="team-card">
+            <div class="team-portrait">
+              <img src="${member.photo}" alt="${member.name}" loading="lazy" draggable="false"
+                onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden absolute inset-0 bg-slate-900 text-white grid place-items-center text-2xl font-extrabold tracking-tight">${member.monogram}</div>
+              ${badge}
+            </div>
+            <div class="p-4">
+              <h3 class="text-[14px] font-bold tracking-tight text-slate-900 leading-snug">${member.name}</h3>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">${member.role}</p>
+              <p class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-100">${member.focus}</p>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       3. HERO 60 FPS HTML5 CANVAS + SENKRONİZE TIMELINE (requestAnimationFrame)
+       ========================================================================= */
+    (function initHeroCanvas() {
+      const container = document.getElementById('canvasContainer');
+      const canvas = document.getElementById('noxHeroCanvas');
+      const ctx = canvas.getContext('2d');
+      const fpsLabel = document.getElementById('fpsLabel');
+      const timeOverlay = document.getElementById('canvasTimeOverlay');
+      const toggleBtn = document.getElementById('toggleAnimBtn');
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 640;
+      let height = 300;
+      let running = !reducedMotion;
+      let lastTime = performance.now();
+      let elapsed = 0; // saniye
+      const LOOP_SECONDS = 6; // 00:00:00:00 -> 00:00:06:00 @ 60fps
+
+      // FPS ölçümü
+      let frameCount = 0;
+      let fpsTimer = performance.now();
+
+      // Mouse parallax (lerp ile yumuşatılmış)
+      let targetMx = 0, targetMy = 0;
+      let mx = 0, my = 0;
+
+      container.addEventListener('mousemove', e => {
+        const rect = container.getBoundingClientRect();
+        targetMx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetMy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+      container.addEventListener('mouseleave', () => {
+        targetMx = 0;
+        targetMy = 0;
+      });
+
+      // Sade Graph Editor / Hareket Eğrisi parametreleri
+      const kfPositions = [0.16, 0.33, 0.5, 0.67, 0.84];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = container.getBoundingClientRect();
+        width = Math.max(200, rect.width);
+        height = Math.max(180, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(resize).observe(container);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function curveY(u, t, phaseOffset, ampScale) {
+        const baseY = height * 0.5;
+        const amp = Math.min(height * 0.24, 66) * ampScale;
+        // Yumuşak S-eğrisi + hafif nefes alan harmonik dalga + fare etkisi
+        const easeEnvelope = Math.sin(u * Math.PI);
+        const harmonic =
+          Math.sin(u * Math.PI * 2 - t * 1.15 + phaseOffset) * 0.68 +
+          Math.sin(u * Math.PI * 3 + t * 0.72 + phaseOffset * 1.4) * 0.32;
+        const pointerPull = my * 18 * Math.exp(-Math.pow((u - (0.5 + mx * 0.35)) / 0.26, 2));
+        return baseY + harmonic * amp * (0.28 + 0.72 * easeEnvelope) + pointerPull;
+      }
+
+      function drawDiamond(x, y, s, fill, stroke) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = fill;
+        ctx.fillRect(-s / 2, -s / 2, s, s);
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-s / 2, -s / 2, s, s);
+        }
+        ctx.restore();
+      }
+
+      function draw(t, progress) {
+        ctx.clearRect(0, 0, width, height);
+
+        const padX = Math.max(36, width * 0.08);
+        const spanW = width - padX * 2;
+        const centerY = height * 0.5;
+
+        // 1. Çok sade noktalı (dot-matrix) arka plan
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.34)';
+        for (let x = 20; x < width; x += 28) {
+          for (let y = 20; y < height; y += 28) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 2. Hafif merkez ışıltısı (nötr soğuk ton)
+        const ambient = ctx.createRadialGradient(
+          padX + spanW * progress,
+          curveY(progress, t, 0, 1),
+          8,
+          padX + spanW * progress,
+          curveY(progress, t, 0, 1),
+          Math.min(width, height) * 0.44
+        );
+        ambient.addColorStop(0, 'rgba(37, 99, 235, 0.08)');
+        ambient.addColorStop(0.55, 'rgba(13, 148, 136, 0.04)');
+        ambient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = ambient;
+        ctx.fillRect(0, 0, width, height);
+
+        // 3. İnce yatay eksen çizgisi ve küçük referans işaretleri
+        ctx.save();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(padX, centerY);
+        ctx.lineTo(width - padX, centerY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Küçük keyframe izleri (zaman çizelgesiyle hizalı soluk noktalar)
+        kfPositions.forEach(p => {
+          const kx = padX + spanW * p;
+          const near = Math.abs(progress - p) < 0.035;
+          ctx.fillStyle = near ? 'rgba(37, 99, 235, 0.7)' : 'rgba(148, 163, 184, 0.45)';
+          ctx.beginPath();
+          ctx.arc(kx, centerY, near ? 2.5 : 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const steps = 96;
+
+        // 4. Arka plan yankı (echo) eğrisi — derinlik ve sükunet katar
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = padX + spanW * u;
+          const y = curveY(u, t, 1.1, 0.62);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // 5. Ana hareket eğrisinin altındaki çok yumuşak dolgu
+        const areaGrad = ctx.createLinearGradient(padX, centerY - 80, width - padX, centerY + 80);
+        areaGrad.addColorStop(0, 'rgba(13, 148, 136, 0.05)');
+        areaGrad.addColorStop(0.5, 'rgba(37, 99, 235, 0.08)');
+        areaGrad.addColorStop(1, 'rgba(15, 23, 42, 0.02)');
+
+        ctx.beginPath();
+        ctx.moveTo(padX, centerY);
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          ctx.lineTo(padX + spanW * u, curveY(u, t, 0, 1));
+        }
+        ctx.lineTo(width - padX, centerY);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        // 6. Ana keskin hareket eğrisi (teal -> blue -> slate)
+        const strokeGrad = ctx.createLinearGradient(padX, 0, width - padX, 0);
+        strokeGrad.addColorStop(0, '#0d9488');
+        strokeGrad.addColorStop(0.55, '#2563eb');
+        strokeGrad.addColorStop(1, '#0f172a');
+
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = padX + spanW * u;
+          const y = curveY(u, t, 0, 1);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strokeGrad;
+        ctx.lineWidth = 2.25;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // 7. Başlangıç ve bitiş Bezier uç noktaları
+        const startY = curveY(0, t, 0, 1);
+        const endY = curveY(1, t, 0, 1);
+        drawDiamond(padX, startY, 6, '#ffffff', '#0d9488');
+        drawDiamond(width - padX, endY, 6, '#ffffff', '#0f172a');
+
+        // 8. Zaman çizelgesiyle senkronize kayan playhead noktası ve dikey kılavuz
+        const px = padX + spanW * progress;
+        const py = curveY(progress, t, 0, 1);
+        const nearKf = kfPositions.some(p => Math.abs(progress - p) < 0.035);
+
+        // İnce dikey kılavuz çizgisi
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px, 24);
+        ctx.lineTo(px, height - 34);
+        ctx.stroke();
+
+        // Yumuşak hareket eden iz (tanjant çizgisi)
+        const du = 0.06;
+        const uPrev = Math.max(0, progress - du);
+        const uNext = Math.min(1, progress + du);
+        const tx1 = padX + spanW * uPrev;
+        const ty1 = curveY(uPrev, t, 0, 1);
+        const tx2 = padX + spanW * uNext;
+        const ty2 = curveY(uNext, t, 0, 1);
+
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.48)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(tx1, ty1);
+        ctx.lineTo(tx2, ty2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 1.25;
+        if (progress > du) {
+          ctx.beginPath();
+          ctx.arc(tx1, ty1, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        if (progress < 1 - du) {
+          ctx.beginPath();
+          ctx.arc(tx2, ty2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Ana kayan nokta ve ince halka
+        const haloR = nearKf ? 17 : 12 + Math.sin(t * 2.5) * 1.5;
+        ctx.beginPath();
+        ctx.arc(px, py, haloR, 0, Math.PI * 2);
+        ctx.fillStyle = nearKf ? 'rgba(37, 99, 235, 0.14)' : 'rgba(37, 99, 235, 0.08)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, nearKf ? 6.5 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#2563eb';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Sol üst sade NOX stüdyo filigranı
+        ctx.save();
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.72)';
+        ctx.fillText('EASE IN / OUT • BEZIER CURVE', 16, 24);
+        ctx.restore();
+      }
+
+      function updateTimecode(loopSec) {
+        const sec = Math.floor(loopSec);
+        const frame = Math.floor((loopSec - sec) * 60);
+        const tc = `00:00:${String(sec).padStart(2, '0')}:${String(frame).padStart(2, '0')}`;
+        if (timeOverlay) timeOverlay.textContent = tc;
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Yumuşak parallax lerp
+        mx += (targetMx - mx) * 0.08;
+        my += (targetMy - my) * 0.08;
+
+        if (running) {
+          elapsed += dt;
+        }
+        const loopSec = elapsed % LOOP_SECONDS;
+        const progress = loopSec / LOOP_SECONDS;
+
+        draw(elapsed, progress);
+        updateTimecode(loopSec);
+
+        // Gerçek FPS sayacı
+        frameCount++;
+        if (now - fpsTimer >= 1000) {
+          const fps = Math.min(60, Math.round((frameCount * 1000) / (now - fpsTimer)));
+          if (fpsLabel && running) fpsLabel.textContent = `${fps} FPS CANLI`;
+          frameCount = 0;
+          fpsTimer = now;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        running = !running;
+        toggleBtn.textContent = running ? 'Durdur' : 'Oynat';
+        if (fpsLabel) fpsLabel.textContent = running ? '60 FPS CANLI' : 'DURAKLATILDI';
+      });
+
+      if (reducedMotion) {
+        toggleBtn.textContent = 'Oynat';
+        if (fpsLabel) fpsLabel.textContent = 'DURAKLATILDI';
+      }
+
+      requestAnimationFrame(tick);
+    })();
+
+    /* =========================================================================
+       4. KORUMALI VIDEO MODAL
+       ========================================================================= */
+    const videoModal = document.getElementById('videoModal');
+    const modalVideoPlayer = document.getElementById('modalVideoPlayer');
+    const videoFallback = document.getElementById('videoFallback');
+
+    function videoAc(id) {
+      const p = PROJELER.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('videoModalTitle').textContent = p.title;
+      document.getElementById('videoModalCategory').textContent = p.category;
+      document.getElementById('videoModalPath').textContent = p.video;
+      document.getElementById('videoFallbackPath').textContent = p.video;
+      document.getElementById('videoFallbackPathInline').textContent = p.video;
+
+      videoFallback.classList.add('hidden');
+      modalVideoPlayer.classList.remove('hidden');
+      modalVideoPlayer.setAttribute('preload', 'auto');
+      modalVideoPlayer.src = p.video;
+      videoModal.classList.remove('hidden');
+      modalVideoPlayer.load();
+
+      const startPlayback = () => {
+        if (videoModal.classList.contains('hidden')) return;
+        modalVideoPlayer.play().catch(() => {
+          // Tarayıcı otomatik oynatmayı engellerse kontroller görünür kalır.
+        });
+      };
+      if (modalVideoPlayer.readyState >= 2) {
+        startPlayback();
+      } else {
+        modalVideoPlayer.addEventListener('canplay', startPlayback, { once: true });
+      }
+    }
+
+    modalVideoPlayer.addEventListener('error', () => {
+      if (videoModal.classList.contains('hidden')) return;
+      if (!modalVideoPlayer.getAttribute('src')) return;
+      modalVideoPlayer.classList.add('hidden');
+      videoFallback.classList.remove('hidden');
+    });
+
+    function videoKapat() {
+      videoModal.classList.add('hidden');
+      modalVideoPlayer.pause();
+      modalVideoPlayer.removeAttribute('src');
+      modalVideoPlayer.load();
+    }
+
+    document.getElementById('closeVideoModal').addEventListener('click', videoKapat);
+    videoModal.addEventListener('click', e => {
+      if (e.target === videoModal) videoKapat();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        videoKapat();
+        gorselModaliniKapat();
+      }
+      if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'u', 'U'].includes(e.key)) {
+        e.preventDefault();
+        toastGoster('Bu içerik NOX Design tarafından korunmaktadır.');
+      }
+    });
+
+    /* =========================================================================
+       5. GÜVENLİK: SAĞ TIK ENGELİ, BOT KORUMALI E-POSTA, DOMAIN KİLİDİ
+       ========================================================================= */
+    let toastTimer = null;
+    function toastGoster(msg) {
+      const toast = document.getElementById('noxToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function handleContextMenu(e) {
+      if (e.target && e.target.closest && e.target.closest('input, textarea, select')) {
+        return true;
+      }
+      e.preventDefault();
+      toastGoster('Bu içerik NOX Design tarafından korunmaktadır.');
+      return false;
+    }
+
+    // Botlara karşı JS ile oluşturulan resmi e-posta adresi
+    const NOX_EMAIL_USER = 'noxdesiign';
+    const NOX_EMAIL_DOMAIN = 'gmail.com';
+    const NOX_OFFICIAL_EMAIL = NOX_EMAIL_USER + '@' + NOX_EMAIL_DOMAIN;
+
+    (function () {
+      const email = NOX_OFFICIAL_EMAIL;
+      ['safe-email', 'contact-safe-email'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const link = document.createElement('a');
+          link.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + email;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = email;
+          link.className = 'font-semibold text-teal-700 hover:underline';
+          el.textContent = '';
+          el.appendChild(link);
+        }
+      });
+    })();
+
+    /* =========================================================================
+       5B. İLETİŞİM FORMU (FormSubmit AJAX + Gmail/Mailto Yedeği)
+       ========================================================================= */
+    (function initContactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      const categoryEl = document.getElementById('contactCategory');
+      const emailEl = document.getElementById('contactEmail');
+      const nameEl = document.getElementById('contactName');
+      const messageEl = document.getElementById('contactMessage');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const submitLabel = document.getElementById('contactSubmitLabel');
+      const sendIcon = document.getElementById('contactSendIcon');
+      const spinnerIcon = document.getElementById('contactSpinnerIcon');
+      const statusBox = document.getElementById('contactStatus');
+
+      function showStatus(type, htmlContent) {
+        statusBox.className = 'rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium leading-relaxed';
+        if (type === 'success') {
+          statusBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        } else if (type === 'warning') {
+          statusBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        } else {
+          statusBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        }
+        statusBox.innerHTML = htmlContent;
+        statusBox.classList.remove('hidden');
+      }
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        categoryEl.disabled = isLoading;
+        emailEl.disabled = isLoading;
+        nameEl.disabled = isLoading;
+        messageEl.disabled = isLoading;
+        sendIcon.classList.toggle('hidden', isLoading);
+        spinnerIcon.classList.toggle('hidden', !isLoading);
+        submitLabel.textContent = isLoading ? 'Gönderiliyor...' : 'Gönder';
+      }
+
+      function buildFallbackLinks(category, senderEmail, senderName, details) {
+        const subject = `NOX Design Proje Talebi — ${category}`;
+        const bodyLines = [
+          `Çalışmanın Grubu: ${category}`,
+          `Gönderen E-posta: ${senderEmail}`,
+          senderName ? `Ad Soyad / Marka: ${senderName}` : null,
+          '',
+          'Çalışma Hakkında Bilgiler:',
+          details
+        ].filter(line => line !== null).join('\n');
+
+        const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+          + '&to=' + encodeURIComponent(NOX_OFFICIAL_EMAIL)
+          + '&su=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(bodyLines);
+        const mailtoUrl = 'mailto:' + NOX_OFFICIAL_EMAIL
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(bodyLines);
+
+        return `
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">Gmail ile Gönder ↗</a>
+            <a href="${mailtoUrl}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors">E-posta Uygulaması ile Aç</a>
+          </div>`;
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        const honey = form.querySelector('input[name="_honey"]');
+        if (honey && honey.value) return;
+
+        const category = categoryEl.value.trim();
+        const senderEmail = emailEl.value.trim();
+        const senderName = nameEl.value.trim();
+        const details = messageEl.value.trim();
+
+        if (!category) {
+          showStatus('warning', 'Lütfen çalışmanın grubunu seçin.');
+          categoryEl.focus();
+          return;
+        }
+        if (!senderEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
+          showStatus('warning', 'Lütfen geçerli bir e-posta adresi girin.');
+          emailEl.focus();
+          return;
+        }
+        if (!details || details.length < 10) {
+          showStatus('warning', 'Lütfen istediğiniz çalışma hakkında en az birkaç kelime bilgi yazın.');
+          messageEl.focus();
+          return;
+        }
+
+        if (window.location.protocol === 'file:') {
+          showStatus(
+            'warning',
+            'Sayfa doğrudan dosya olarak açıldığı için otomatik gönderim yapılamıyor. Aşağıdaki butonla talebinizi doğrudan e-posta olarak gönderebilirsiniz:'
+            + buildFallbackLinks(category, senderEmail, senderName, details)
+          );
+          return;
+        }
+
+        setLoading(true);
+        statusBox.classList.add('hidden');
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/' + NOX_OFFICIAL_EMAIL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `NOX Design Proje Talebi — ${category}`,
+              _template: 'table',
+              _captcha: 'false',
+              _replyto: senderEmail,
+              'Çalışmanın Grubu': category,
+              'Gönderen E-posta': senderEmail,
+              'Ad Soyad / Marka': senderName || 'Belirtilmedi',
+              'Çalışma Bilgileri': details
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.success === 'false' || data.success === false) {
+            throw new Error(data.message || 'Gönderim başarısız oldu.');
+          }
+
+          form.reset();
+          showStatus(
+            'success',
+            '✓ Talebiniz başarıyla <strong>NOX Design</strong> posta kutusuna gönderildi. En kısa sürede e-posta adresinize dönüş yapacağız.'
+          );
+          toastGoster('Proje talebiniz başarıyla gönderildi.');
+        } catch (err) {
+          showStatus(
+            'error',
+            'Mesaj şu anda otomatik olarak gönderilemedi. İsterseniz yazdığınız bilgiler hazır şekilde aşağıdaki butonla doğrudan gönderebilirsiniz:'
+            + buildFallbackLinks(category, senderEmail, senderName, details)
+          );
+        } finally {
+          setLoading(false);
+        }
+      });
+    })();
+
+    // Önizleme ve test ortamlarını bozmayan güvenli domain kilidi
+    (function () {
+      const host = window.location.hostname || '';
+      const allowed = ['noxdesign.online', 'www.noxdesign.online', 'localhost', '127.0.0.1', ''];
+      const isSafe =
+        allowed.includes(host) ||
+        host.endsWith('.netlify.app') ||
+        host.endsWith('.googleusercontent.com') ||
+        host.endsWith('.usercontent.goog') ||
+        host.endsWith('.google.com');
+
+      if (!isSafe) {
+        document.body.innerHTML =
+          "<div style='min-height:100vh;display:grid;place-items:center;padding:32px;font-family:Inter,sans-serif;text-align:center'>" +
+          "<div><h2 style='font-size:22px;font-weight:800;margin-bottom:8px'>Yetkisiz Kopya</h2>" +
+          "<p style='color:#475569'>Bu içerik yalnızca <strong>noxdesign.online</strong> üzerinde geçerlidir.</p></div></div>";
+      }
+    })();
+
+    /* =========================================================================
+       6. MOBİL MENÜ & KAYDIRMA ANİMASYONLARI
+       ========================================================================= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+      menuIconOpen.classList.toggle('hidden', !hidden);
+      menuIconClose.classList.toggle('hidden', hidden);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Başlangıç render
+    renderFiltreler();
+    renderProjeler();
+    renderGorselFiltreler();
+    renderGorselCalismalari();
+    renderEkip();
+  </script>
+
+  <!-- YILBASI TEMASI BASLANGIC (Gecici - tek seferde kaldirilabilir) -->
+  <style>
+    #noxSnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .nox-winter-tree {
+      position: fixed;
+      bottom: -2px;
+      width: 152px;
+      height: auto;
+      pointer-events: none;
+      z-index: 44;
+      opacity: 0.96;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.14));
+      transition: opacity 0.25s ease;
+    }
+    .nox-winter-tree.left { left: 14px; }
+    .nox-winter-tree.right { right: 14px; transform: scaleX(-1); }
+    @keyframes noxSoftTwinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .nox-tree-light {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: noxSoftTwinkle 2.2s ease-in-out infinite;
+    }
+    .nox-tree-light.d2 { animation-delay: 0.7s; }
+    .nox-tree-light.d3 { animation-delay: 1.4s; }
+    @media (max-width: 960px) {
+      .nox-winter-tree { width: 108px; opacity: 0.88; }
+      .nox-winter-tree.left { left: 6px; }
+      .nox-winter-tree.right { right: 6px; }
+    }
+    @media (max-width: 640px) {
+      .nox-winter-tree { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #noxSnowCanvas, .nox-winter-tree { display: none; }
+    }
+  </style>
+
+  <canvas id="noxSnowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sol Alt Renkli Yilbasi Agaci -->
+  <svg class="nox-winter-tree left" viewBox="0 0 160 205" fill="none" aria-hidden="true">
+    <ellipse cx="80" cy="197" rx="58" ry="6" fill="rgba(15,23,42,0.12)"/>
+    <!-- Hediye kutulari -->
+    <rect x="28" y="172" width="24" height="24" rx="3" fill="#dc2626"/>
+    <rect x="38" y="172" width="4" height="24" fill="#facc15"/>
+    <rect x="28" y="182" width="24" height="4" fill="#facc15"/>
+    <rect x="108" y="176" width="22" height="20" rx="3" fill="#2563eb"/>
+    <rect x="117" y="176" width="4" height="20" fill="#fde047"/>
+    <rect x="108" y="184" width="22" height="4" fill="#fde047"/>
+    <!-- Govde -->
+    <rect x="69" y="168" width="22" height="29" rx="3" fill="#78350f"/>
+    <rect x="74" y="168" width="6" height="29" fill="#92400e" opacity="0.7"/>
+    <!-- Cam katmanlari -->
+    <path d="M80 20 34 84h92L80 20Z" fill="#16a34a"/>
+    <path d="M80 54 24 126h112L80 54Z" fill="#15803d"/>
+    <path d="M80 92 14 172h132L80 92Z" fill="#14532d"/>
+    <!-- Kar ortusu -->
+    <path d="M80 20 58 51c8 4 15 4 22 0 7 4 14 4 22 0L80 20Z" fill="#f0f9ff" opacity="0.92"/>
+    <path d="M40 120c10 5 18 2 26-2 10 5 18 5 28 0 8 4 16 7 26 2l6 6H34l6-6Z" fill="#e0f2fe" opacity="0.5"/>
+    <!-- Altin serit susler -->
+    <path d="M52 68c16 10 40 10 56 0" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M38 112c24 14 60 14 84 0" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M28 156c32 16 72 16 104 0" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    <!-- Yildiz -->
+    <circle cx="80" cy="18" r="14" fill="#fde047" opacity="0.32"/>
+    <path d="M80 4 84 13 94 14 86.5 20.5 88.8 30 80 25 71.2 30 73.5 20.5 66 14 76 13 80 4Z" fill="#facc15" stroke="#d97706" stroke-width="1"/>
+    <!-- Renkli sus toplari -->
+    <circle cx="66" cy="58" r="5" fill="#dc2626"/><circle cx="64.5" cy="56.5" r="1.4" fill="#fecaca"/>
+    <circle cx="95" cy="70" r="4.6" fill="#2563eb"/><circle cx="93.7" cy="68.7" r="1.3" fill="#bfdbfe"/>
+    <circle cx="56" cy="100" r="5.2" fill="#eab308"/><circle cx="54.5" cy="98.5" r="1.4" fill="#fef9c3"/>
+    <circle cx="88" cy="104" r="5" fill="#dc2626"/><circle cx="86.5" cy="102.5" r="1.4" fill="#fecaca"/>
+    <circle cx="110" cy="116" r="4.8" fill="#f43f5e"/><circle cx="108.7" cy="114.7" r="1.3" fill="#ffe4e6"/>
+    <circle cx="48" cy="144" r="5.5" fill="#2563eb"/><circle cx="46.4" cy="142.4" r="1.5" fill="#bfdbfe"/>
+    <circle cx="78" cy="148" r="5.6" fill="#eab308"/><circle cx="76.4" cy="146.4" r="1.5" fill="#fef9c3"/>
+    <circle cx="114" cy="150" r="5.2" fill="#dc2626"/><circle cx="112.5" cy="148.5" r="1.4" fill="#fecaca"/>
+    <!-- Parildayan isiklar -->
+    <circle class="nox-tree-light" cx="80" cy="46" r="3" fill="#fef08a"/>
+    <circle class="nox-tree-light d2" cx="62" cy="82" r="2.8" fill="#bae6fd"/>
+    <circle class="nox-tree-light d3" cx="100" cy="86" r="3" fill="#fef08a"/>
+    <circle class="nox-tree-light d2" cx="66" cy="128" r="3" fill="#fde68a"/>
+    <circle class="nox-tree-light" cx="98" cy="134" r="2.8" fill="#e0f2fe"/>
+    <circle class="nox-tree-light d3" cx="38" cy="160" r="2.6" fill="#fef08a"/>
+  </svg>
+
+  <!-- Sag Alt Renkli Yilbasi Agaci -->
+  <svg class="nox-winter-tree right" viewBox="0 0 160 205" fill="none" aria-hidden="true">
+    <ellipse cx="80" cy="197" rx="58" ry="6" fill="rgba(15,23,42,0.12)"/>
+    <!-- Hediye kutulari -->
+    <rect x="28" y="172" width="24" height="24" rx="3" fill="#0d9488"/>
+    <rect x="38" y="172" width="4" height="24" fill="#fef08a"/>
+    <rect x="28" y="182" width="24" height="4" fill="#fef08a"/>
+    <rect x="108" y="175" width="24" height="21" rx="3" fill="#dc2626"/>
+    <rect x="118" y="175" width="4" height="21" fill="#fde047"/>
+    <rect x="108" y="183" width="24" height="4" fill="#fde047"/>
+    <!-- Govde -->
+    <rect x="69" y="168" width="22" height="29" rx="3" fill="#78350f"/>
+    <rect x="74" y="168" width="6" height="29" fill="#92400e" opacity="0.7"/>
+    <!-- Cam katmanlari -->
+    <path d="M80 20 34 84h92L80 20Z" fill="#16a34a"/>
+    <path d="M80 54 24 126h112L80 54Z" fill="#15803d"/>
+    <path d="M80 92 14 172h132L80 92Z" fill="#14532d"/>
+    <!-- Kar ortusu -->
+    <path d="M80 20 58 51c8 4 15 4 22 0 7 4 14 4 22 0L80 20Z" fill="#f0f9ff" opacity="0.92"/>
+    <path d="M40 120c10 5 18 2 26-2 10 5 18 5 28 0 8 4 16 7 26 2l6 6H34l6-6Z" fill="#e0f2fe" opacity="0.5"/>
+    <!-- Altin serit susler -->
+    <path d="M52 68c16 10 40 10 56 0" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M38 112c24 14 60 14 84 0" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M28 156c32 16 72 16 104 0" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    <!-- Yildiz -->
+    <circle cx="80" cy="18" r="14" fill="#fde047" opacity="0.32"/>
+    <path d="M80 4 84 13 94 14 86.5 20.5 88.8 30 80 25 71.2 30 73.5 20.5 66 14 76 13 80 4Z" fill="#facc15" stroke="#d97706" stroke-width="1"/>
+    <!-- Renkli sus toplari -->
+    <circle cx="66" cy="58" r="5" fill="#2563eb"/><circle cx="64.5" cy="56.5" r="1.4" fill="#bfdbfe"/>
+    <circle cx="95" cy="70" r="4.6" fill="#dc2626"/><circle cx="93.7" cy="68.7" r="1.3" fill="#fecaca"/>
+    <circle cx="56" cy="100" r="5.2" fill="#f43f5e"/><circle cx="54.5" cy="98.5" r="1.4" fill="#ffe4e6"/>
+    <circle cx="88" cy="104" r="5" fill="#eab308"/><circle cx="86.5" cy="102.5" r="1.4" fill="#fef9c3"/>
+    <circle cx="110" cy="116" r="4.8" fill="#2563eb"/><circle cx="108.7" cy="114.7" r="1.3" fill="#bfdbfe"/>
+    <circle cx="48" cy="144" r="5.5" fill="#dc2626"/><circle cx="46.4" cy="142.4" r="1.5" fill="#fecaca"/>
+    <circle cx="78" cy="148" r="5.6" fill="#eab308"/><circle cx="76.4" cy="146.4" r="1.5" fill="#fef9c3"/>
+    <circle cx="114" cy="150" r="5.2" fill="#0ea5e9"/><circle cx="112.5" cy="148.5" r="1.4" fill="#e0f2fe"/>
+    <!-- Parildayan isiklar -->
+    <circle class="nox-tree-light d2" cx="80" cy="46" r="3" fill="#fef08a"/>
+    <circle class="nox-tree-light" cx="62" cy="82" r="2.8" fill="#e0f2fe"/>
+    <circle class="nox-tree-light d3" cx="100" cy="86" r="3" fill="#fef08a"/>
+    <circle class="nox-tree-light" cx="66" cy="128" r="3" fill="#fde68a"/>
+    <circle class="nox-tree-light d2" cx="98" cy="134" r="2.8" fill="#bae6fd"/>
+    <circle class="nox-tree-light d3" cx="38" cy="160" r="2.6" fill="#fef08a"/>
+  </svg>
+
+  <script>
+    (function initWinterSnow() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('noxSnowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      const COUNT = Math.min(72, Math.max(36, Math.round(w / 22)));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      function createFlake(startAbove) {
+        const tier = Math.random();
+        const isCrystal = tier > 0.72;
+        const size = isCrystal
+          ? 5.5 + Math.random() * 3.8
+          : tier > 0.35
+            ? 3.2 + Math.random() * 2.1
+            : 1.7 + Math.random() * 1.4;
+        return {
+          x: Math.random() * w,
+          y: startAbove ? -12 - Math.random() * h * 0.3 : Math.random() * h,
+          r: size,
+          isCrystal,
+          vy: (isCrystal ? 1.55 : tier > 0.35 ? 1.2 : 0.85) + Math.random() * 1.15,
+          swayAmp: 0.4 + Math.random() * 0.75,
+          swaySpeed: 0.015 + Math.random() * 0.02,
+          phase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.022,
+          alpha: isCrystal ? 0.65 + Math.random() * 0.25 : 0.42 + Math.random() * 0.38
+        };
+      }
+
+      const flakes = Array.from({ length: COUNT }, () => createFlake(false));
+
+      function drawCrystal(x, y, r, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(96, 152, 214, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = Math.max(1.1, r * 0.16);
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          // Kucuk yan dallar
+          ctx.moveTo(0, -r * 0.58);
+          ctx.lineTo(-r * 0.28, -r * 0.8);
+          ctx.moveTo(0, -r * 0.58);
+          ctx.lineTo(r * 0.28, -r * 0.8);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      }
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(2.5, Math.max(0.4, (now - last) / 16.67));
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += f.swaySpeed * dt;
+          f.y += f.vy * dt;
+          f.x += Math.sin(f.phase) * f.swayAmp * dt;
+          f.angle += f.spin * dt;
+
+          if (f.y > h + 16) {
+            flakes[i] = createFlake(true);
+            continue;
+          }
+          if (f.x > w + 16) f.x = -16;
+          if (f.x < -16) f.x = w + 16;
+
+          if (f.isCrystal) {
+            drawCrystal(f.x, f.y, f.r, f.angle, f.alpha);
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(120, 165, 215, ${f.alpha.toFixed(2)})`;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.25).toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+  <!-- YILBASI TEMASI BITIS -->
+</body>
+</html>

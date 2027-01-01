@@ -136,3 +136,17 @@ body.mobile-edition{width:min(100%,480px);min-height:100vh;margin:0 auto;backgro
 .mobile-edition .profile-work-grid{width:100%;min-width:0}
 .mobile-edition .profile-work,.mobile-edition .profile-work-project{overflow:hidden}
 @media(max-width:480px){.mobile-edition #profileDialog,.mobile-edition #workDetailDialog,.mobile-edition #videoDialog{width:100vw;max-width:100vw}}
+/* Mobile contact request form */
+.mobile-edition .mobile-contact-form{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.mobile-edition .mobile-field-label{font:500 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.mobile-edition .mobile-field{width:100%;min-height:44px;padding:10px 12px;border-radius:11px;border:1px solid #3c463b;background:#111611;color:var(--ink);font:500 13px Manrope,Arial,sans-serif;outline:none}
+.mobile-edition .mobile-field:focus{border-color:var(--acid);box-shadow:0 0 0 2px rgba(155,205,250,.22)}
+.mobile-edition .mobile-textarea{min-height:110px;resize:vertical;line-height:1.5}
+.mobile-edition .mobile-submit-btn{margin-top:6px;min-height:46px;border:0;border-radius:100px;background:var(--acid);color:#12150e;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}
+.mobile-edition .mobile-submit-btn:disabled{opacity:.65;cursor:not-allowed}
+.mobile-edition .mobile-contact-status{padding:12px;border-radius:11px;font-size:12px;line-height:1.5;border:1px solid var(--line);background:#141a14;color:var(--ink)}
+.mobile-edition .mobile-contact-status.is-success{border-color:#2d6a4f;background:#10261b;color:#bbf7d0}
+.mobile-edition .mobile-contact-status.is-error{border-color:#9a3412;background:#261510;color:#fed7aa}
+.mobile-edition .mobile-contact-fallback{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mobile-edition .mobile-contact-fallback a{padding:7px 11px;border-radius:8px;background:var(--acid);color:#12150e;font-size:11px;font-weight:800}
+.mobile-edition .mobile-contact-fallback a.alt{background:transparent;color:var(--ink);border:1px solid #526051}

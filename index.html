@@ -1677,7 +1677,7 @@
     })();
 
     /* =========================================================================
-       5B. İLETİŞİM FORMU (FormSubmit AJAX + Gmail/Mailto Yedeği)
+       5B. İLETİŞİM FORMU (Netlify Forms)
        ========================================================================= */
     (function initContactForm() {
       const form = document.getElementById('contactForm');
@@ -1717,91 +1717,23 @@
         submitLabel.textContent = isLoading ? 'Gönderiliyor...' : 'Gönder';
       }
 
-      function buildFallbackLinks(category, senderEmail, senderName, details) {
-        const subject = `NOX Design Proje Talebi — ${category}`;
-        const bodyLines = [
-          `Çalışmanın Grubu: ${category}`,
-          `Gönderen E-posta: ${senderEmail}`,
-          senderName ? `Ad Soyad / Marka: ${senderName}` : null,
-          '',
-          'Çalışma Hakkında Bilgiler:',
-          details
-        ].filter(line => line !== null).join('\n');
-
-        const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
-          + '&to=' + encodeURIComponent(NOX_OFFICIAL_EMAIL)
-          + '&su=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(bodyLines);
-        const mailtoUrl = 'mailto:' + NOX_OFFICIAL_EMAIL
-          + '?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(bodyLines);
-
-        return `
-          <div class="mt-2.5 flex flex-wrap gap-2">
-            <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">Gmail ile Gönder ↗</a>
-            <a href="${mailtoUrl}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors">E-posta Uygulaması ile Aç</a>
-          </div>`;
-      }
-
-      let lastSubmitTs = 0;
-
       form.addEventListener('submit', async event => {
         event.preventDefault();
-
-        const honey = form.querySelector('input[name="bot-field"]');
-        if (honey && honey.value) return;
-
-        const nowTs = Date.now();
-        if (nowTs - lastSubmitTs < 15000) {
-          const waitSec = Math.ceil((15000 - (nowTs - lastSubmitTs)) / 1000);
-          showStatus('warning', `Lütfen yeni bir talep göndermeden önce ${waitSec} saniye bekleyin.`);
-          return;
-        }
-
-        const category = categoryEl.value.trim();
-        const senderEmail = emailEl.value.trim();
-        const senderName = nameEl.value.trim();
-        const details = messageEl.value.trim();
-
-        if (!category) {
-          showStatus('warning', 'Lütfen çalışmanın grubunu seçin.');
-          categoryEl.focus();
-          return;
-        }
-        if (!senderEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
-          showStatus('warning', 'Lütfen geçerli bir e-posta adresi girin.');
-          emailEl.focus();
-          return;
-        }
-        if (!details || details.length < 10) {
-          showStatus('warning', 'Lütfen istediğiniz çalışma hakkında en az birkaç kelime bilgi yazın.');
-          messageEl.focus();
-          return;
-        }
-
-        if (window.location.protocol === 'file:') {
-          showStatus(
-            'warning',
-            'Sayfa doğrudan dosya olarak açıldığı için otomatik gönderim yapılamıyor. Aşağıdaki butonla talebinizi doğrudan e-posta olarak gönderebilirsiniz:'
-            + buildFallbackLinks(category, senderEmail, senderName, details)
-          );
-          return;
-        }
 
         setLoading(true);
         statusBox.classList.add('hidden');
 
         try {
+          const body = new URLSearchParams(new FormData(form)).toString();
           const response = await fetch('/', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/x-www-form-urlencoded'
             },
-            body: URLSearchParams(new FormData(form)).toString()
+            body
           });
 
           if (response.ok) {
-            lastSubmitTs = Date.now();
             form.reset();
             showStatus(
               'success',
@@ -1812,11 +1744,8 @@
             throw new Error('Gönderim başarısız oldu.');
           }
         } catch (err) {
-          showStatus(
-            'error',
-            'Mesaj şu anda otomatik olarak gönderilemedi. İsterseniz yazdığınız bilgiler hazır şekilde aşağıdaki butonla doğrudan gönderebilirsiniz:'
-            + buildFallbackLinks(category, senderEmail, senderName, details)
-          );
+          console.error('FORM HATASI:', err);
+          showStatus('error', 'Mesaj şu anda gönderilemedi. Lütfen daha sonra tekrar deneyin.');
         } finally {
           setLoading(false);
         }

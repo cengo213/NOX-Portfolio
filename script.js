@@ -18,5 +18,48 @@ const workDetailDialog=document.getElementById("workDetailDialog");if(workDetail
 /* Filter the shared work showcase by Adobe application. */
 const workGrid=document.getElementById("workGrid");if(workGrid){const appTabs=[...document.querySelectorAll(".tool-filter")];const appWorks=[...workGrid.querySelectorAll(".work[data-app]")];const emptyState=document.getElementById("workEmpty");const emptyIcon=emptyState?.querySelector(".work-empty-icon");const showApp=filter=>{const tab=appTabs.find(item=>item.dataset.filter===filter);appTabs.forEach(item=>{const active=item===tab;item.classList.toggle("is-active",active);item.setAttribute("aria-selected",String(active))});let count=0;appWorks.forEach(item=>{const visible=item.dataset.app===filter;item.hidden=!visible;if(visible)count++});if(emptyState){emptyState.hidden=count>0;if(emptyIcon&&tab)emptyIcon.textContent=tab.dataset.short}};appTabs.forEach(tab=>tab.addEventListener("click",()=>showApp(tab.dataset.filter)));showApp("after-effects")}
 
-/* Mobile contact request form (Netlify Forms + Gmail/mailto fallback). */
-(()=>{const form=document.getElementById("mobileContactForm");if(!form)return;const targetEmail="noxdesiign"+"@"+"gmail.com";const categoryEl=document.getElementById("mContactCategory");const emailEl=document.getElementById("mContactEmail");const messageEl=document.getElementById("mContactMessage");const submitBtn=document.getElementById("mContactSubmit");const statusEl=document.getElementById("mContactStatus");let lastSend=0;const setStatus=(type,html)=>{statusEl.className="mobile-contact-status"+(type?" is-"+type:"");statusEl.innerHTML=html;statusEl.hidden=false};const fallbackHtml=(cat,mail,msg)=>{const subject="NOX Design Proje Talebi — "+cat;const body="Çalışmanın Grubu: "+cat+"\nGönderen E-posta: "+mail+"\n\nÇalışma Hakkında Bilgiler:\n"+msg;const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(targetEmail)+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);const mailto="mailto:"+targetEmail+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);return'<div class="mobile-contact-fallback"><a href="'+gmail+'" target="_blank" rel="noopener noreferrer">Gmail ile Gönder ↗</a><a class="alt" href="'+mailto+'">Mail Uygulaması</a></div>'};form.addEventListener("submit",async e=>{e.preventDefault();const honey=form.querySelector('input[name="bot-field"]');if(honey&&honey.value)return;const now=Date.now();if(now-lastSend<15000){setStatus("error","Lütfen yeni mesaj göndermeden önce "+Math.ceil((15000-(now-lastSend))/1000)+" saniye bekleyin.");return}const cat=categoryEl.value.trim();const mail=emailEl.value.trim();const msg=messageEl.value.trim();if(!cat){setStatus("error","Lütfen çalışmanın grubunu seçin.");categoryEl.focus();return}if(!mail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){setStatus("error","Lütfen geçerli bir e-posta adresi girin.");emailEl.focus();return}if(!msg||msg.length<10){setStatus("error","Lütfen çalışma hakkında en az birkaç kelime bilgi yazın.");messageEl.focus();return}if(location.protocol==="file:"){setStatus("error","Dosya modunda otomatik gönderim kapalı. Aşağıdan doğrudan gönderebilirsin:"+fallbackHtml(cat,mail,msg));return}submitBtn.disabled=true;submitBtn.textContent="Gönderiliyor...";statusEl.hidden=true;try{const res=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:URLSearchParams(new FormData(form)).toString()});if(res.ok){lastSend=Date.now();form.reset();setStatus("success","✓ Talebin NOX Design posta kutusuna gönderildi. En kısa sürede dönüş yapacağız.")}else throw new Error("fail")}catch{setStatus("error","Otomatik gönderim yapılamadı. Bilgilerin hazır şekilde aşağıdan gönderebilirsin:"+fallbackHtml(cat,mail,msg))}finally{submitBtn.disabled=false;submitBtn.textContent="Gönder ↗"}})})();
+/* Mobile contact request form (Netlify Forms). */
+(()=>{
+  const form=document.getElementById("mobileContactForm");
+  if(!form)return;
+
+  const submitBtn=document.getElementById("mContactSubmit");
+  const statusEl=document.getElementById("mContactStatus");
+
+  const setStatus=(type,html)=>{
+    statusEl.className="mobile-contact-status"+(type?" is-"+type:"");
+    statusEl.innerHTML=html;
+    statusEl.hidden=false;
+  };
+
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    submitBtn.disabled=true;
+    submitBtn.textContent="Gönderiliyor...";
+    statusEl.hidden=true;
+
+    try{
+      const body=new URLSearchParams(new FormData(form)).toString();
+      const res=await fetch("/",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body
+      });
+
+      if(res.ok){
+        form.reset();
+        setStatus("success","✓ Talebin NOX Design posta kutusuna gönderildi. En kısa sürede dönüş yapacağız.");
+      }else{
+        throw new Error("Gönderim başarısız oldu.");
+      }
+    }catch(err){
+      console.error("FORM HATASI:",err);
+      setStatus("error","Mesaj şu anda gönderilemedi. Lütfen daha sonra tekrar deneyin.");
+    }finally{
+      submitBtn.disabled=false;
+      submitBtn.textContent="Gönder ↗";
+    }
+  });
+})();

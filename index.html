@@ -1800,17 +1800,17 @@
             body: URLSearchParams(new FormData(form)).toString()
           });
 
-          if (!response.ok) {
+          if (response.ok) {
+            lastSubmitTs = Date.now();
+            form.reset();
+            showStatus(
+              'success',
+              '✓ Talebiniz başarıyla <strong>NOX Design</strong> posta kutusuna gönderildi. En kısa sürede e-posta adresinize dönüş yapacağız.'
+            );
+            toastGoster('Proje talebiniz başarıyla gönderildi.');
+          } else {
             throw new Error('Gönderim başarısız oldu.');
           }
-
-          lastSubmitTs = Date.now();
-          form.reset();
-          showStatus(
-            'success',
-            '✓ Talebiniz başarıyla <strong>NOX Design</strong> posta kutusuna gönderildi. En kısa sürede e-posta adresinize dönüş yapacağız.'
-          );
-          toastGoster('Proje talebiniz başarıyla gönderildi.');
         } catch (err) {
           showStatus(
             'error',
